@@ -28,14 +28,18 @@
     </a>
     <p class="truncate text-xs text-zinc-500">{game.publisher}</p>
   </div>
-  <span
-    class={[
-      'shrink-0 rounded-full border px-2 py-0.5 text-xs font-medium',
-      categoryStyle(game.category).badge
-    ]}
-  >
-    {game.category}
-  </span>
+  <div class="flex shrink-0 flex-wrap justify-end gap-1">
+    {#each game.categories as category (category)}
+      <span
+        class={[
+          'rounded-full border px-2 py-0.5 text-xs font-medium',
+          categoryStyle(category).badge
+        ]}
+      >
+        {category}
+      </span>
+    {/each}
+  </div>
   <a
     href={game.url}
     target="_blank"

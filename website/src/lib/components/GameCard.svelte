@@ -26,14 +26,18 @@
         <p class="text-xs text-zinc-500">{game.publisher}</p>
       </div>
     </a>
-    <span
-      class={[
-        'shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium',
-        categoryStyle(game.category).badge
-      ]}
-    >
-      {game.category}
-    </span>
+    <div class="flex flex-wrap justify-end gap-1">
+      {#each game.categories as category (category)}
+        <span
+          class={[
+            'shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium',
+            categoryStyle(category).badge
+          ]}
+        >
+          {category}
+        </span>
+      {/each}
+    </div>
   </div>
 
   <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{game.description}</p>

@@ -3,7 +3,7 @@
     "name": "Wordle",
     "url": "https://www.nytimes.com/games/wordle/index.html",
     "icon": "game-icons/wordle.png",
-    "category": "Words",
+    "categories": ["Words", "Logic"],
     "publisher": "The New York Times",
     "winCheck": {
       "type": "storage",
@@ -28,7 +28,7 @@
     "name": "Strands",
     "url": "https://www.nytimes.com/games/strands",
     "icon": "game-icons/strands.png",
-    "category": "Words",
+    "categories": ["Words"],
     "publisher": "The New York Times",
     "winCheck": {
       "type": "storage",
@@ -47,7 +47,7 @@
     "name": "Connections",
     "url": "https://www.nytimes.com/games/connections",
     "icon": "game-icons/connections.png",
-    "category": "Words",
+    "categories": ["Words", "Logic"],
     "publisher": "The New York Times",
     "winCheck": {
       "type": "storage",
@@ -72,7 +72,7 @@
     "name": "Mini Crossword",
     "url": "https://minicrossword.com/",
     "icon": "game-icons/mini-crossword.svg",
-    "category": "Words",
+    "categories": ["Words"],
     "publisher": "Hey, Good Game",
     "winCheck": {
       "type": "storage",
@@ -91,7 +91,7 @@
     "name": "Daily Word Search",
     "url": "https://games.washingtonpost.com/games/daily-word-search",
     "icon": "game-icons/wapo-daily-word-search.png",
-    "category": "Words",
+    "categories": ["Words"],
     "publisher": "The Washington Post",
     "winCheck": {
       "query": "[data-element-description='game-end play-again-button']",
@@ -104,7 +104,7 @@
     "name": "Squaredle Express",
     "url": "https://squaredle.app/?level=xp",
     "icon": "game-icons/squaredle-express.png",
-    "category": "Words",
+    "categories": ["Words"],
     "publisher": "Squaredle",
     "winCheck": {
       "query": "#board .board.celebrate",
@@ -120,7 +120,7 @@
     "name": "Verticle",
     "url": "https://verticle.netlify.app/",
     "icon": "game-icons/verticle.png",
-    "category": "Words",
+    "categories": ["Words", "Logic"],
     "publisher": "Verticle",
     "winCheck": {
       "type": "storage",
@@ -144,7 +144,7 @@
     "name": "Wiki Game Daily",
     "url": "https://www.thewikigamedaily.com",
     "icon": "game-icons/wiki-game-daily.png",
-    "category": "Trivia",
+    "categories": ["Trivia"],
     "publisher": "The Wiki Game",
     "winCheck": {
       "type": "storage",
@@ -169,7 +169,7 @@
     "name": "Bandle",
     "url": "https://bandle.app/daily",
     "icon": "game-icons/bandle.ico",
-    "category": "Music",
+    "categories": ["Music", "Trivia"],
     "publisher": "Bandle",
     "winCheck": {
       "type": "storage",
@@ -194,7 +194,7 @@
     "name": "Tower of Questions",
     "url": "https://towerofquestions.com/",
     "icon": "game-icons/tower-of-questions.ico",
-    "category": "Trivia",
+    "categories": ["Trivia"],
     "publisher": "Tower of Questions",
     "winCheck": {
       "type": "storage",
@@ -224,7 +224,7 @@
     "name": "Krillion",
     "url": "https://krillion.io/",
     "icon": "game-icons/krillion.png",
-    "category": "Trivia",
+    "categories": ["Trivia"],
     "publisher": "Krillion",
     "winCheck": {
       "query": "span.text-drift",
@@ -247,7 +247,7 @@
     "name": "Patch Guesser",
     "url": "https://patchguesser.site/",
     "icon": "game-icons/patch-guesser.png",
-    "category": "Music",
+    "categories": ["Music", "Logic"],
     "publisher": "Patch Guesser",
     "winCheck": {
       "query": "#pg-banner-title",
@@ -265,7 +265,7 @@
     "name": "Xordle",
     "url": "https://xordle.org/",
     "icon": "game-icons/xordle.png",
-    "category": "Words",
+    "categories": ["Words", "Logic"],
     "publisher": "Xordle",
     "winCheck": {
       "type": "storage",
@@ -286,7 +286,7 @@
     "name": "Feudle",
     "url": "https://googlefeud.com/feudle/",
     "icon": "game-icons/feudle.png",
-    "category": "Words",
+    "categories": ["Words", "Trivia"],
     "publisher": "Google Feud",
     "winCheck": {
       "type": "storage",
@@ -309,7 +309,7 @@
     "name": "Minute Cryptic",
     "url": "https://www.minutecryptic.com/",
     "icon": "game-icons/minute-cryptic.ico",
-    "category": "Words",
+    "categories": ["Words", "Logic"],
     "publisher": "Minute Cryptic",
     "winCheck": {
       "query": "[data-sentry-component='ParScoreCard']",
@@ -324,7 +324,7 @@
     "name": "Jumblie",
     "url": "https://jumblie.com/",
     "icon": "game-icons/jumblie.png",
-    "category": "Words",
+    "categories": ["Words"],
     "publisher": "Jumblie",
     "winCheck": {
       "query": "#message",
@@ -342,7 +342,7 @@
     "name": "Angle",
     "url": "https://angle.wtf/",
     "icon": "game-icons/angle.png",
-    "category": "Trivia",
+    "categories": ["Math", "Logic"],
     "publisher": "Teuteuf Games",
     "winCheck": {
       "query": "[data-testid='final-screen']",
@@ -360,7 +360,7 @@
     "name": "Nerdle",
     "url": "https://nerdlegame.com/",
     "icon": "game-icons/nerdle.png",
-    "category": "Trivia",
+    "categories": ["Math", "Logic"],
     "publisher": "Nerdle",
     "winCheck": {
       "query": "[role='dialog'] h3",
@@ -379,7 +379,7 @@
     "name": "Mathler",
     "url": "https://www.mathler.com/",
     "icon": "game-icons/mathler.png",
-    "category": "Trivia",
+    "categories": ["Math", "Logic"],
     "publisher": "Hey, Good Game",
     "winCheck": {
       "type": "storage",

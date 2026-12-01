@@ -29,33 +29,16 @@
 
   const matches = $derived(
     data.games.filter((game) => {
-      const inCategory = activeCategory === 'All' || game.category === activeCategory;
+      const inCategory =
+        activeCategory === 'All' || game.categories.includes(activeCategory);
       if (!inCategory) return false;
       if (!query.trim()) return true;
-      const haystack = `${game.name} ${game.publisher} ${game.description}`.toLowerCase();
+      const haystack =
+        `${game.name} ${game.publisher} ${game.description} ${game.categories.join(' ')}`.toLowerCase();
       return haystack.includes(query.trim().toLowerCase());
     })
   );
 
-  /** Category order from the catalogue; unknown categories sort last. */
-  /** @param {string} category */
-  const orderOf = (category) => {
-    const index = data.categories.indexOf(category);
-    return index === -1 ? Number.MAX_SAFE_INTEGER : index;
-  };
-
-  /** Matches grouped by category, in catalogue order — used in the "All" view. */
-  const groups = $derived.by(() => {
-    if (activeCategory !== 'All') return null;
-    const byCategory = new Map();
-    for (const game of matches) {
-      if (!byCategory.has(game.category)) byCategory.set(game.category, []);
-      byCategory.get(game.category).push(game);
-    }
-    return [...byCategory.entries()]
-      .map(([category, games]) => ({ category, games }))
-      .sort((a, b) => orderOf(a.category) - orderOf(b.category));
-  });
 </script>
 
 <svelte:head>
@@ -196,22 +179,6 @@
       >
         Clear filters
       </button>
-    </div>
-  {:else if groups}
-    <div class="space-y-10">
-      {#each groups as group (group.category)}
-        {@const style = categoryStyle(group.category)}
-        <section>
-          <h2 class="font-display flex items-center gap-2.5 text-lg font-semibold tracking-tight">
-            <span class={['h-2.5 w-2.5 rounded-full', style.dot]} aria-hidden="true"></span>
-            <span class={style.text}>{group.category}</span>
-            <span class="text-sm font-normal text-zinc-500">{group.games.length}</span>
-          </h2>
-          <div class="mt-4">
-            {@render gameList(group.games)}
-          </div>
-        </section>
-      {/each}
     </div>
   {:else}
     {@render gameList(matches)}

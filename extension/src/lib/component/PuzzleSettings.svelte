@@ -13,16 +13,16 @@
 
   // Categories in catalogue order (first appearance), for the filter chips.
   const categories = $derived([
-    ...new Set(puzzles.map((p) => p.category).filter((c) => c !== undefined)),
+    ...new Set(puzzles.flatMap((p) => p.categories ?? [])),
   ]);
 
   const filtered = $derived(
     puzzles.filter((puzzle) => {
-      if (activeCategory !== 'All' && puzzle.category !== activeCategory)
+      if (activeCategory !== 'All' && !puzzle.categories?.includes(activeCategory))
         return false;
       if (!query.trim()) return true;
       const haystack =
-        `${puzzle.name} ${puzzle.publisher ?? ''} ${puzzle.category ?? ''}`.toLowerCase();
+        `${puzzle.name} ${puzzle.publisher ?? ''} ${(puzzle.categories ?? []).join(' ')}`.toLowerCase();
       return haystack.includes(query.trim().toLowerCase());
     })
   );
@@ -145,13 +145,15 @@
                   </div>
                 {/if}
               </div>
-              {#if puzzle.category}
-                <span
-                  class="shrink-0 rounded-full border border-zinc-200 px-2 py-0.5 text-xs font-medium text-zinc-500 dark:border-zinc-700 dark:text-zinc-400"
-                >
-                  {puzzle.category}
-                </span>
-              {/if}
+              <div class="flex shrink-0 flex-wrap justify-end gap-1">
+                {#each puzzle.categories ?? [] as category (category)}
+                  <span
+                    class="rounded-full border border-zinc-200 px-2 py-0.5 text-xs font-medium text-zinc-500 dark:border-zinc-700 dark:text-zinc-400"
+                  >
+                    {category}
+                  </span>
+                {/each}
+              </div>
             </li>
           {/each}
         </ul>

@@ -1,12 +1,12 @@
 {
-  "categories": ["Words", "Trivia", "Music"],
+  "categories": ["Words", "Trivia", "Music", "Logic", "Math"],
   "games": [
     {
       "slug": "wordle",
       "name": "Wordle",
       "url": "https://www.nytimes.com/games/wordle/index.html",
       "icon": "game-icons/wordle.png",
-      "category": "Words",
+      "categories": ["Words", "Logic"],
       "publisher": "The New York Times",
       "description": "Guess the five-letter word in six tries. Color hints tell you which letters are right — a fresh puzzle every day.",
       "winCheck": {
@@ -33,7 +33,7 @@
       "name": "Strands",
       "url": "https://www.nytimes.com/games/strands",
       "icon": "game-icons/strands.png",
-      "category": "Words",
+      "categories": ["Words"],
       "publisher": "The New York Times",
       "description": "Find the theme words hiding in a grid of letters. Every letter is used exactly once — including the spangram.",
       "winCheck": {
@@ -54,7 +54,7 @@
       "name": "Connections",
       "url": "https://www.nytimes.com/games/connections",
       "icon": "game-icons/connections.png",
-      "category": "Words",
+      "categories": ["Words", "Logic"],
       "publisher": "The New York Times",
       "description": "Group sixteen words into four hidden categories. You only get four mistakes, so pick your groups carefully.",
       "winCheck": {
@@ -81,7 +81,7 @@
       "name": "Mini Crossword",
       "url": "https://minicrossword.com/",
       "icon": "game-icons/mini-crossword.svg",
-      "category": "Words",
+      "categories": ["Words"],
       "publisher": "Hey, Good Game",
       "description": "Solve a compact daily crossword edited by Jeff Chen. Most puzzles are 5×5, with larger grids on weekends.",
       "winCheck": {
@@ -102,7 +102,7 @@
       "name": "Daily Word Search",
       "url": "https://games.washingtonpost.com/games/daily-word-search",
       "icon": "game-icons/wapo-daily-word-search.png",
-      "category": "Words",
+      "categories": ["Words"],
       "publisher": "The Washington Post",
       "description": "Find every hidden word in a fresh daily grid and race to clear the puzzle as quickly as possible.",
       "winCheck": {
@@ -117,7 +117,7 @@
       "name": "Squaredle Express",
       "url": "https://squaredle.app/?level=xp",
       "icon": "game-icons/squaredle-express.png",
-      "category": "Words",
+      "categories": ["Words"],
       "publisher": "Squaredle",
       "description": "Find every word in a compact 3×3 grid by connecting letters in any direction. A fresh Express puzzle every day.",
       "winCheck": {
@@ -135,7 +135,7 @@
       "name": "Verticle",
       "url": "https://verticle.netlify.app/",
       "icon": "game-icons/verticle.png",
-      "category": "Words",
+      "categories": ["Words", "Logic"],
       "publisher": "Verticle",
       "description": "A Wordle variant where the first five guesses are vertical, giving color hints for each column. Solve the daily word in six tries.",
       "winCheck": {
@@ -161,7 +161,7 @@
       "name": "Wiki Game Daily",
       "url": "https://www.thewikigamedaily.com",
       "icon": "game-icons/wiki-game-daily.png",
-      "category": "Trivia",
+      "categories": ["Trivia"],
       "publisher": "The Wiki Game",
       "description": "Race across Wikipedia from a start article to a target article in as few clicks as possible. One route, every day.",
       "winCheck": {
@@ -188,7 +188,7 @@
       "name": "Bandle",
       "url": "https://bandle.app/daily",
       "icon": "game-icons/bandle.ico",
-      "category": "Music",
+      "categories": ["Music", "Trivia"],
       "publisher": "Bandle",
       "description": "Guess the daily song title. Each wrong guess lets more of the track's instruments fade in.",
       "winCheck": {
@@ -215,7 +215,7 @@
       "name": "Tower of Questions",
       "url": "https://towerofquestions.com/",
       "icon": "game-icons/tower-of-questions.ico",
-      "category": "Trivia",
+      "categories": ["Trivia"],
       "publisher": "Tower of Questions",
       "description": "Climb a moonlit tower in this daily trivia game.",
       "winCheck": {
@@ -247,7 +247,7 @@
       "name": "Krillion",
       "url": "https://krillion.io/",
       "icon": "game-icons/krillion.png",
-      "category": "Trivia",
+      "categories": ["Trivia"],
       "publisher": "Krillion",
       "description": "Seven prompts a day, same for everyone. Rare answers sink you deeper. Obvious ones barely count.",
       "winCheck": {
@@ -272,7 +272,7 @@
       "name": "Patch Guesser",
       "url": "https://patchguesser.site/",
       "icon": "game-icons/patch-guesser.png",
-      "category": "Music",
+      "categories": ["Music", "Logic"],
       "publisher": "Patch Guesser",
       "description": "Recreate a hidden synthesizer patch by ear in six tries, using color-coded feedback to dial in each setting.",
       "winCheck": {
@@ -292,7 +292,7 @@
       "name": "Xordle",
       "url": "https://xordle.org/",
       "icon": "game-icons/xordle.png",
-      "category": "Words",
+      "categories": ["Words", "Logic"],
       "publisher": "Xordle",
       "description": "Solve two hidden words at once. Each guess combines their color clues with XOR, revealing what matches exactly one of the answers.",
       "winCheck": {
@@ -315,7 +315,7 @@
       "name": "Feudle",
       "url": "https://googlefeud.com/feudle/",
       "icon": "game-icons/feudle.png",
-      "category": "Words",
+      "categories": ["Words", "Trivia"],
       "publisher": "Google Feud",
       "description": "Guess the word that completes a daily Google autocomplete prompt in six tries, using color clues to narrow it down.",
       "winCheck": {
@@ -340,7 +340,7 @@
       "name": "Minute Cryptic",
       "url": "https://www.minutecryptic.com/",
       "icon": "game-icons/minute-cryptic.ico",
-      "category": "Words",
+      "categories": ["Words", "Logic"],
       "publisher": "Minute Cryptic",
       "description": "Solve one cryptic crossword clue each day, with optional hints and letter reveals to help you learn as you go.",
       "winCheck": {
@@ -357,7 +357,7 @@
       "name": "Jumblie",
       "url": "https://jumblie.com/",
       "icon": "game-icons/jumblie.png",
-      "category": "Words",
+      "categories": ["Words"],
       "publisher": "Jumblie",
       "description": "Find four hidden words in a jumble of letters as quickly as possible. Each word is color-coded by length, with a new puzzle every day.",
       "winCheck": {
@@ -377,7 +377,7 @@
       "name": "Angle",
       "url": "https://angle.wtf/",
       "icon": "game-icons/angle.png",
-      "category": "Trivia",
+      "categories": ["Math", "Logic"],
       "publisher": "Teuteuf Games",
       "description": "Guess the daily angle in four tries, using warmer/colder hints and higher/lower arrows to zero in on the answer.",
       "winCheck": {
@@ -397,7 +397,7 @@
       "name": "Nerdle",
       "url": "https://nerdlegame.com/",
       "icon": "game-icons/nerdle.png",
-      "category": "Trivia",
+      "categories": ["Math", "Logic"],
       "publisher": "Nerdle",
       "description": "Find the hidden calculation in six guesses. Color clues show which numbers and symbols are correct, misplaced, or absent.",
       "winCheck": {
@@ -418,7 +418,7 @@
       "name": "Mathler",
       "url": "https://www.mathler.com/",
       "icon": "game-icons/mathler.png",
-      "category": "Trivia",
+      "categories": ["Math", "Logic"],
       "publisher": "Hey, Good Game",
       "description": "Find the hidden math equation in six guesses. Tile colors show which numbers and operators are in the right place, misplaced, or absent.",
       "winCheck": {

@@ -3,7 +3,7 @@
  *
  * `src/lib/data/games.json` is the single source of truth. This script:
  *   1. Writes `extension/public/links.json` (what the extension side panel loads), stripping
- *      website-only fields (slug, description). Category and publisher are kept —
+ *      website-only fields (slug, description). Categories and publisher are kept —
  *      the extension's puzzle settings use them for search and filtering.
  *   2. Updates every content-script `matches` list in the Chrome and Firefox manifests so
  *      detection and Share-result capture are injected on every game's site.
@@ -31,12 +31,12 @@ const catalogue = JSON.parse(
 );
 
 // 1. Extension puzzle catalogue: the extension contract fields plus
-// category/publisher, which power the extension's settings search/filter.
+// categories/publisher, which power the extension's settings search/filter.
 const links = catalogue.games.map((game) => ({
   name: game.name,
   url: game.url,
   icon: game.icon,
-  category: game.category,
+  categories: game.categories,
   publisher: game.publisher,
   winCheck: game.winCheck,
   loseCheck: game.loseCheck,

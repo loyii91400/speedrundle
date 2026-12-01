@@ -22,7 +22,7 @@ npm run check      # svelte-check
 The game catalogue lives in `src/lib/data/games.json` and is the **single source of truth**
 for both this site and the extension. Each entry has:
 
-- Site fields: `slug`, `category`, `publisher`, `description`
+- Site fields: `slug`, `categories`, `publisher`, `description`
 - Extension contract fields: `name`, `url`, `icon`, `winCheck`, `loseCheck`
 
 Store each game's artwork in both `static/game-icons/` and
@@ -37,10 +37,11 @@ example `gameId`). When `entryPath` is present, `path`, `idPath`, and
 `counterPath` are relative to it. Use `increases` only for cumulative counters
 such as Wiki Game Daily's `daysCompleted`, not for a daily game ID.
 
-Categories are listed in the `categories` array at the top of `games.json`. Colors are
-assigned automatically from a palette by position in that array — just append a new category
-to the list and it gets the next color (sky, emerald, violet, rose, teal, fuchsia, lime,
-indigo, then it cycles). Appending at the end keeps existing category colors stable.
+Categories are listed in the `categories` array at the top of `games.json`, and each game's
+`categories` array can contain any number of them. Colors are assigned automatically from a
+palette by position in the top-level list — just append a new category to the list and it gets
+the next color (sky, emerald, violet, rose, teal, fuchsia, lime, indigo, then it cycles).
+Appending at the end keeps existing category colors stable.
 
 After editing the catalogue, run:
 
@@ -48,7 +49,7 @@ After editing the catalogue, run:
 npm run sync:links
 ```
 
-This regenerates `../extension/public/links.json` (what the extension loads — including `category` and
+This regenerates `../extension/public/links.json` (what the extension loads — including `categories` and
 `publisher`, which power the extension's settings search/filter) and updates the
 content-script `matches` in `../extension/chrome/manifest.json` and
 `../extension/firefox/manifest.json` (so win/lose detection runs on every game's site).

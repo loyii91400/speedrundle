@@ -23,7 +23,7 @@ import catalogue from '$lib/data/games.json';
  * @property {string} name
  * @property {string} url
  * @property {string} icon
- * @property {string} category
+ * @property {string[]} categories
  * @property {string} publisher
  * @property {string} description
  * @property {WinCheck | null} winCheck
