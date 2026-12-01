@@ -452,5 +452,27 @@
       "query": "button:has(img[src='/share.png'])",
       "text": ["Copy", "Share"]
     }
+  },
+  {
+    "name": "Sudoku Daily",
+    "url": "https://sudoku.com/challenges",
+    "icon": "game-icons/sudoku-daily.png",
+    "categories": ["Math", "Logic"],
+    "publisher": "Easybrain",
+    "winCheck": {
+      "type": "storage",
+      "key": "dailyInfo",
+      "entryPath": "*",
+      "path": "done",
+      "equals": true
+    },
+    "loseCheck": {
+      "type": "storage",
+      "key": "dailyInfo",
+      "entryPath": "*",
+      "path": "mistakes",
+      "equals": 3
+    },
+    "scoreButton": null
   }
 ]

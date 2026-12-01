@@ -48,7 +48,8 @@
         "https://www.mathler.com/*",
         "https://dodeku.com/*",
         "https://www.padlockgame.net/*",
-        "https://urbanstats.org/*"
+        "https://urbanstats.org/*",
+        "https://sudoku.com/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -74,7 +75,8 @@
         "https://www.mathler.com/*",
         "https://dodeku.com/*",
         "https://www.padlockgame.net/*",
-        "https://urbanstats.org/*"
+        "https://urbanstats.org/*",
+        "https://sudoku.com/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",
