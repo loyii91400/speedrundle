@@ -35,7 +35,8 @@
         "https://jumblie.com/*",
         "https://angle.wtf/*",
         "https://nerdlegame.com/*",
-        "https://www.mathler.com/*"
+        "https://www.mathler.com/*",
+        "https://dodeku.com/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -58,7 +59,8 @@
         "https://jumblie.com/*",
         "https://angle.wtf/*",
         "https://nerdlegame.com/*",
-        "https://www.mathler.com/*"
+        "https://www.mathler.com/*",
+        "https://dodeku.com/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",

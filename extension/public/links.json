@@ -396,5 +396,23 @@
       "text": ["Share", "Share Results"],
       "attempts": 50
     }
+  },
+  {
+    "name": "Dodeku",
+    "url": "https://dodeku.com/",
+    "icon": "game-icons/dodeku.png",
+    "categories": ["Math", "Logic"],
+    "publisher": "Fox Point Games",
+    "winCheck": {
+      "type": "storage",
+      "key": "dodeku_stats",
+      "path": "gamesWon",
+      "increases": true
+    },
+    "loseCheck": null,
+    "scoreButton": {
+      "query": "#copy-button",
+      "attempts": 50
+    }
   }
 ]

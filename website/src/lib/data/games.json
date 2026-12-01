@@ -436,6 +436,26 @@
         "text": ["Share", "Share Results"],
         "attempts": 50
       }
+    },
+    {
+      "slug": "dodeku",
+      "name": "Dodeku",
+      "url": "https://dodeku.com/",
+      "icon": "game-icons/dodeku.png",
+      "categories": ["Math", "Logic"],
+      "publisher": "Fox Point Games",
+      "description": "Drag number tiles into a 4×4 grid so every row and column matches its target sum. A new puzzle every day.",
+      "winCheck": {
+        "type": "storage",
+        "key": "dodeku_stats",
+        "path": "gamesWon",
+        "increases": true
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": "#copy-button",
+        "attempts": 50
+      }
     }
   ]
 }
