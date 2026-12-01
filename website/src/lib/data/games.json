@@ -456,6 +456,48 @@
         "query": "#copy-button",
         "attempts": 50
       }
+    },
+    {
+      "slug": "padlock",
+      "name": "Padlock",
+      "url": "https://www.padlockgame.net/",
+      "icon": "game-icons/padlock.png",
+      "categories": ["Math", "Logic"],
+      "publisher": "Fun Thinking Limited",
+      "description": "Crack a hidden four-digit code in ten guesses. Mini-block clues tell you how many digits are correct, misplaced, or invalid.",
+      "winCheck": {
+        "type": "storage",
+        "keyPrefix": "gameplay_Advanced 4 digit_",
+        "path": "",
+        "equals": 1
+      },
+      "loseCheck": {
+        "type": "storage",
+        "keyPrefix": "gameplay_Advanced 4 digit_",
+        "path": "",
+        "equals": -1
+      },
+      "scoreButton": {
+        "query": "#idShareButton"
+      }
+    },
+    {
+      "slug": "juxtastat",
+      "name": "Juxtastat",
+      "url": "https://urbanstats.org/quiz.html",
+      "icon": "game-icons/juxtastat.png",
+      "categories": ["Trivia"],
+      "publisher": "Urban Stats",
+      "description": "Compare two places and decide which has the higher value in a daily geography and statistics quiz.",
+      "winCheck": {
+        "query": "#quiz-result-summary-words",
+        "text": ""
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": "button:has(img[src='/share.png'])",
+        "text": ["Copy", "Share"]
+      }
     }
   ]
 }

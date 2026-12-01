@@ -414,5 +414,43 @@
       "query": "#copy-button",
       "attempts": 50
     }
+  },
+  {
+    "name": "Padlock",
+    "url": "https://www.padlockgame.net/",
+    "icon": "game-icons/padlock.png",
+    "categories": ["Math", "Logic"],
+    "publisher": "Fun Thinking Limited",
+    "winCheck": {
+      "type": "storage",
+      "keyPrefix": "gameplay_Advanced 4 digit_",
+      "path": "",
+      "equals": 1
+    },
+    "loseCheck": {
+      "type": "storage",
+      "keyPrefix": "gameplay_Advanced 4 digit_",
+      "path": "",
+      "equals": -1
+    },
+    "scoreButton": {
+      "query": "#idShareButton"
+    }
+  },
+  {
+    "name": "Juxtastat",
+    "url": "https://urbanstats.org/quiz.html",
+    "icon": "game-icons/juxtastat.png",
+    "categories": ["Trivia"],
+    "publisher": "Urban Stats",
+    "winCheck": {
+      "query": "#quiz-result-summary-words",
+      "text": ""
+    },
+    "loseCheck": null,
+    "scoreButton": {
+      "query": "button:has(img[src='/share.png'])",
+      "text": ["Copy", "Share"]
+    }
   }
 ]

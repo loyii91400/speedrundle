@@ -46,7 +46,9 @@
         "https://angle.wtf/*",
         "https://nerdlegame.com/*",
         "https://www.mathler.com/*",
-        "https://dodeku.com/*"
+        "https://dodeku.com/*",
+        "https://www.padlockgame.net/*",
+        "https://urbanstats.org/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -70,7 +72,9 @@
         "https://angle.wtf/*",
         "https://nerdlegame.com/*",
         "https://www.mathler.com/*",
-        "https://dodeku.com/*"
+        "https://dodeku.com/*",
+        "https://www.padlockgame.net/*",
+        "https://urbanstats.org/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",
