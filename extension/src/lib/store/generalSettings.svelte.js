@@ -1,6 +1,7 @@
 // @alias generalSettings.isConfetti bool
 // @alias generalSettings.isAllowPause bool
 // @alias generalSettings.isShowGiveUp bool
+// @alias generalSettings.isNewTabPerGame bool
 
 import { storageGet, storageSet } from './storage.js';
 
@@ -8,6 +9,7 @@ function createGeneralSettings() {
   let isConfetti = $state(true);
   let isAllowPause = $state(true);
   let isShowGiveUp = $state(true);
+  let isNewTabPerGame = $state(true);
 
   return {
     get isConfetti() {
@@ -40,11 +42,22 @@ function createGeneralSettings() {
       isShowGiveUp = value;
       this.save();
     },
+    get isNewTabPerGame() {
+      return isNewTabPerGame;
+    },
+    /**
+     * @param {boolean} value
+     */
+    set isNewTabPerGame(value) {
+      isNewTabPerGame = value;
+      this.save();
+    },
     async load() {
       const result = await storageGet([
         'isConfetti',
         'isAllowPause',
         'isShowGiveUp',
+        'isNewTabPerGame',
       ]);
       // Use !== undefined: a stored `false` is a real value. The previous
       // truthiness check reset every "off" setting back to true on reload.
@@ -57,9 +70,17 @@ function createGeneralSettings() {
       if (result.isShowGiveUp !== undefined) {
         isShowGiveUp = result.isShowGiveUp;
       }
+      if (result.isNewTabPerGame !== undefined) {
+        isNewTabPerGame = result.isNewTabPerGame;
+      }
     },
     save() {
-      storageSet({ isConfetti, isAllowPause, isShowGiveUp });
+      storageSet({
+        isConfetti,
+        isAllowPause,
+        isShowGiveUp,
+        isNewTabPerGame,
+      });
     },
   };
 }

@@ -107,6 +107,22 @@
     nextPuzzleStore.nextPuzzle = true;
     nextPuzzleStore.dnf = true;
   }
+  /** @param {string} url */
+  function openPuzzleInNewTab(url) {
+    // content-script.js is auto-injected via manifest.json content_scripts
+    chrome.tabs.create({ url, active: true }, (tab) => {
+      // Callback-style chrome APIs report failures via lastError, not by
+      // throwing — the try/catch in openPuzzle only covers `chrome` being
+      // absent (plain-web dev mode).
+      if (chrome.runtime.lastError || !tab) {
+        console.error('Failed to open puzzle tab:', chrome.runtime.lastError);
+        window.open(url, '_blank');
+        return;
+      }
+      puzzleTabId = tab.id ?? null;
+    });
+  }
+
   function openPuzzle() {
     if (currentPuzzle >= puzzles.length) {
       stop();
@@ -114,18 +130,23 @@
     }
     const url = puzzlesStore.activePuzzles[currentPuzzle].url;
     try {
-      // content-script.js is auto-injected via manifest.json content_scripts
-      chrome.tabs.create({ url, active: true }, (tab) => {
-        // Callback-style chrome APIs report failures via lastError, not by
-        // throwing — the try/catch below only covers `chrome` being absent
-        // (plain-web dev mode).
-        if (chrome.runtime.lastError || !tab) {
-          console.error('Failed to open puzzle tab:', chrome.runtime.lastError);
-          window.open(url, '_blank');
-          return;
-        }
-        puzzleTabId = tab.id ?? null;
-      });
+      if (puzzleTabId !== null && !generalSettingsStore.isNewTabPerGame) {
+        const tabId = puzzleTabId;
+        chrome.tabs.update(tabId, { url, active: true }, (tab) => {
+          if (chrome.runtime.lastError || !tab) {
+            console.error(
+              'Failed to reuse puzzle tab:',
+              chrome.runtime.lastError
+            );
+            if (puzzleTabId === tabId) puzzleTabId = null;
+            openPuzzleInNewTab(url);
+            return;
+          }
+          puzzleTabId = tab.id ?? tabId;
+        });
+      } else {
+        openPuzzleInNewTab(url);
+      }
       if (timerRef?.getIsPaused()) {
         resume();
       }

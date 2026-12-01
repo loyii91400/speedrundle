@@ -26,6 +26,22 @@
     />
     Allow Pause
   </div>
+  <label class="flex gap-4 p-2">
+    <input
+      type="checkbox"
+      class="mt-1 h-4 w-4 shrink-0 accent-amber-400"
+      checked={generalSettingsStore.isNewTabPerGame}
+      onchange={(e) => {
+        generalSettingsStore.isNewTabPerGame = e.currentTarget.checked;
+      }}
+    />
+    <span>
+      Open each game in a new tab
+      <span class="block text-sm text-zinc-500 dark:text-zinc-400">
+        When off, only the first game opens a new tab; later games reuse it.
+      </span>
+    </span>
+  </label>
   <div class="flex gap-4 p-2">
     <input
       type="checkbox"
