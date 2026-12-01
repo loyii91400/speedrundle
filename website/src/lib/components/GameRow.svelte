@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths';
   import { categoryStyle } from '$lib/games.js';
 
   /** @type {{ game: import('$lib/games.js').Game }} */
@@ -9,7 +10,7 @@
   class="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-2 transition-colors hover:border-zinc-600"
 >
   <img
-    src={game.icon}
+    src={`${base}/${game.icon}`}
     alt=""
     width="32"
     height="32"

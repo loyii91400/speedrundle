@@ -1,0 +1,31 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="32" rx="4" fill="#FF6741"/>
+<g clip-path="url(#clip0_5112_828)">
+<g filter="url(#filter0_d_5112_828)">
+<path d="M7.11121 7.11108H22.6668V22.6666H7.11121V7.11108Z" fill="white"/>
+<path d="M23.2001 6.57788V23.2H6.578V6.57788H23.2001Z" stroke="#150C09" stroke-width="1.06667"/>
+</g>
+<rect x="6.96045" y="14.8003" width="7.83979" height="7.83979" fill="#64CFFD"/>
+<rect x="14.8003" y="6.96045" width="7.83979" height="7.83979" fill="#64CFFD"/>
+<path d="M8.86063 12.4766V8.87291H9.87783L10.9053 10.8613H10.941L11.9582 8.87291H12.9652V12.4766H12.0502V10.3093H12.0145L11.1915 11.8581H10.6292L9.81138 10.3093H9.7756V12.4766H8.86063Z" fill="black"/>
+<path d="M18.5064 12.4766V8.87291H19.498V12.4766H18.5064Z" fill="black"/>
+<path d="M17.5259 21V17.3963H18.2568L19.9845 19.5228H20.0254V17.3963H20.9455V21H20.1481L18.4817 18.94H18.4459V21H17.5259Z" fill="black"/>
+<path d="M10.0064 21V17.3963H10.998V21H10.0064Z" fill="black"/>
+<path d="M14.6423 6.86084V23.0198" stroke="black" stroke-width="0.794702"/>
+<path d="M22.722 14.9399L6.5631 14.9399" stroke="black" stroke-width="0.794702"/>
+</g>
+<defs>
+<filter id="filter0_d_5112_828" x="6.04456" y="6.04443" width="19.9111" height="19.9112" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2.22222" dy="2.22222"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0823529 0 0 0 0 0.0470588 0 0 0 0 0.0352941 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_5112_828"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_5112_828" result="shape"/>
+</filter>
+<clipPath id="clip0_5112_828">
+<rect width="20" height="20" fill="white" transform="translate(6 6)"/>
+</clipPath>
+</defs>
+</svg>

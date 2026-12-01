@@ -29,7 +29,12 @@
         "https://towerofquestions.com/*",
         "https://krillion.io/*",
         "https://patchguesser.site/*",
-        "https://xordle.org/*"
+        "https://xordle.org/*",
+        "https://googlefeud.com/*",
+        "https://www.minutecryptic.com/*",
+        "https://jumblie.com/*",
+        "https://angle.wtf/*",
+        "https://nerdlegame.com/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -46,7 +51,12 @@
         "https://towerofquestions.com/*",
         "https://krillion.io/*",
         "https://patchguesser.site/*",
-        "https://xordle.org/*"
+        "https://xordle.org/*",
+        "https://googlefeud.com/*",
+        "https://www.minutecryptic.com/*",
+        "https://jumblie.com/*",
+        "https://angle.wtf/*",
+        "https://nerdlegame.com/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",

@@ -5,7 +5,7 @@
       "slug": "wordle",
       "name": "Wordle",
       "url": "https://www.nytimes.com/games/wordle/index.html",
-      "icon": "https://www.nytimes.com/games-assets/v2/metadata/wordle-apple-touch-icon.png?v=v2504091145",
+      "icon": "game-icons/wordle.png",
       "category": "Words",
       "publisher": "The New York Times",
       "description": "Guess the five-letter word in six tries. Color hints tell you which letters are right — a fresh puzzle every day.",
@@ -32,7 +32,7 @@
       "slug": "strands",
       "name": "Strands",
       "url": "https://www.nytimes.com/games/strands",
-      "icon": "https://www.nytimes.com/games-assets/v2/metadata/strands-apple-touch-icon.png?v=v2504101308",
+      "icon": "game-icons/strands.png",
       "category": "Words",
       "publisher": "The New York Times",
       "description": "Find the theme words hiding in a grid of letters. Every letter is used exactly once — including the spangram.",
@@ -53,7 +53,7 @@
       "slug": "connections",
       "name": "Connections",
       "url": "https://www.nytimes.com/games/connections",
-      "icon": "https://www.nytimes.com/games-assets/v2/metadata/connections-apple-touch-icon.png?v=v2504101308",
+      "icon": "game-icons/connections.png",
       "category": "Words",
       "publisher": "The New York Times",
       "description": "Group sixteen words into four hidden categories. You only get four mistakes, so pick your groups carefully.",
@@ -80,7 +80,7 @@
       "slug": "mini-crossword",
       "name": "Mini Crossword",
       "url": "https://minicrossword.com/",
-      "icon": "https://minicrossword.com/favicon-mini-crossword.svg",
+      "icon": "game-icons/mini-crossword.svg",
       "category": "Words",
       "publisher": "Hey, Good Game",
       "description": "Solve a compact daily crossword edited by Jeff Chen. Most puzzles are 5×5, with larger grids on weekends.",
@@ -101,7 +101,7 @@
       "slug": "wapo-daily-word-search",
       "name": "Daily Word Search",
       "url": "https://games.washingtonpost.com/games/daily-word-search",
-      "icon": "https://arenacloud.cdn.arkadiumhosted.com/arenaxstorage-blob/arenax-games/WordSearch/0.46/assets/thumbs/icon_192.png",
+      "icon": "game-icons/wapo-daily-word-search.png",
       "category": "Words",
       "publisher": "The Washington Post",
       "description": "Find every hidden word in a fresh daily grid and race to clear the puzzle as quickly as possible.",
@@ -116,7 +116,7 @@
       "slug": "squaredle-express",
       "name": "Squaredle Express",
       "url": "https://squaredle.app/?level=xp",
-      "icon": "https://squaredle.app/icons/icon-512.png",
+      "icon": "game-icons/squaredle-express.png",
       "category": "Words",
       "publisher": "Squaredle",
       "description": "Find every word in a compact 3×3 grid by connecting letters in any direction. A fresh Express puzzle every day.",
@@ -134,7 +134,7 @@
       "slug": "verticle",
       "name": "Verticle",
       "url": "https://verticle.netlify.app/",
-      "icon": "https://verticle.netlify.app/logo192.png",
+      "icon": "game-icons/verticle.png",
       "category": "Words",
       "publisher": "Verticle",
       "description": "A Wordle variant where the first five guesses are vertical, giving color hints for each column. Solve the daily word in six tries.",
@@ -160,7 +160,7 @@
       "slug": "wiki-game-daily",
       "name": "Wiki Game Daily",
       "url": "https://www.thewikigamedaily.com",
-      "icon": "https://www.thewikigamedaily.com/favicon.png",
+      "icon": "game-icons/wiki-game-daily.png",
       "category": "Trivia",
       "publisher": "The Wiki Game",
       "description": "Race across Wikipedia from a start article to a target article in as few clicks as possible. One route, every day.",
@@ -187,7 +187,7 @@
       "slug": "bandle",
       "name": "Bandle",
       "url": "https://bandle.app/daily",
-      "icon": "https://bandle.app/favicon.ico",
+      "icon": "game-icons/bandle.ico",
       "category": "Music",
       "publisher": "Bandle",
       "description": "Guess the daily song title. Each wrong guess lets more of the track's instruments fade in.",
@@ -214,7 +214,7 @@
       "slug": "tower-of-questions",
       "name": "Tower of Questions",
       "url": "https://towerofquestions.com/",
-      "icon": "https://towerofquestions.com/favicon.ico",
+      "icon": "game-icons/tower-of-questions.ico",
       "category": "Trivia",
       "publisher": "Tower of Questions",
       "description": "Climb a moonlit tower in this daily trivia game.",
@@ -246,7 +246,7 @@
       "slug": "krillion",
       "name": "Krillion",
       "url": "https://krillion.io/",
-      "icon": "https://krillion.io/icon.png",
+      "icon": "game-icons/krillion.png",
       "category": "Trivia",
       "publisher": "Krillion",
       "description": "Seven prompts a day, same for everyone. Rare answers sink you deeper. Obvious ones barely count.",
@@ -271,7 +271,7 @@
       "slug": "patch-guesser",
       "name": "Patch Guesser",
       "url": "https://patchguesser.site/",
-      "icon": "https://patchguesser.site/_a/icon.914b65ad77.svg",
+      "icon": "game-icons/patch-guesser.png",
       "category": "Music",
       "publisher": "Patch Guesser",
       "description": "Recreate a hidden synthesizer patch by ear in six tries, using color-coded feedback to dial in each setting.",
@@ -291,7 +291,7 @@
       "slug": "xordle",
       "name": "Xordle",
       "url": "https://xordle.org/",
-      "icon": "https://xordle.org/favicon.png",
+      "icon": "game-icons/xordle.png",
       "category": "Words",
       "publisher": "Xordle",
       "description": "Solve two hidden words at once. Each guess combines their color clues with XOR, revealing what matches exactly one of the answers.",
@@ -308,6 +308,109 @@
       "scoreButton": {
         "query": "button, [role='button']",
         "text": "Share"
+      }
+    },
+    {
+      "slug": "feudle",
+      "name": "Feudle",
+      "url": "https://googlefeud.com/feudle/",
+      "icon": "game-icons/feudle.png",
+      "category": "Words",
+      "publisher": "Google Feud",
+      "description": "Guess the word that completes a daily Google autocomplete prompt in six tries, using color clues to narrow it down.",
+      "winCheck": {
+        "type": "storage",
+        "key": "gameStats",
+        "path": "currentStreak",
+        "increases": true
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "gameStats",
+        "path": "gamesFailed",
+        "increases": true
+      },
+      "scoreButton": {
+        "query": "button, [role='button']",
+        "text": "Share"
+      }
+    },
+    {
+      "slug": "minute-cryptic",
+      "name": "Minute Cryptic",
+      "url": "https://www.minutecryptic.com/",
+      "icon": "game-icons/minute-cryptic.ico",
+      "category": "Words",
+      "publisher": "Minute Cryptic",
+      "description": "Solve one cryptic crossword clue each day, with optional hints and letter reveals to help you learn as you go.",
+      "winCheck": {
+        "query": "[data-sentry-component='ParScoreCard']",
+        "text": "you got it!"
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": "[data-sentry-component='ShareActions'] [aria-label='Share']"
+      }
+    },
+    {
+      "slug": "jumblie",
+      "name": "Jumblie",
+      "url": "https://jumblie.com/",
+      "icon": "game-icons/jumblie.png",
+      "category": "Words",
+      "publisher": "Jumblie",
+      "description": "Find four hidden words in a jumble of letters as quickly as possible. Each word is color-coded by length, with a new puzzle every day.",
+      "winCheck": {
+        "query": "#message",
+        "text": "Yay! You found all the words in"
+      },
+      "loseCheck": {
+        "query": "#message",
+        "text": "Better luck next time!"
+      },
+      "scoreButton": {
+        "query": "#share"
+      }
+    },
+    {
+      "slug": "angle",
+      "name": "Angle",
+      "url": "https://angle.wtf/",
+      "icon": "game-icons/angle.png",
+      "category": "Trivia",
+      "publisher": "Teuteuf Games",
+      "description": "Guess the daily angle in four tries, using warmer/colder hints and higher/lower arrows to zero in on the answer.",
+      "winCheck": {
+        "query": "[data-testid='final-screen']",
+        "text": "Solved in"
+      },
+      "loseCheck": {
+        "query": "[data-testid='final-screen']",
+        "text": "Not solved"
+      },
+      "scoreButton": {
+        "query": "[data-testid='share-copy']"
+      }
+    },
+    {
+      "slug": "nerdle",
+      "name": "Nerdle",
+      "url": "https://nerdlegame.com/",
+      "icon": "game-icons/nerdle.png",
+      "category": "Trivia",
+      "publisher": "Nerdle",
+      "description": "Find the hidden calculation in six guesses. Color clues show which numbers and symbols are correct, misplaced, or absent.",
+      "winCheck": {
+        "query": "[role='dialog'] h3",
+        "text": "You won"
+      },
+      "loseCheck": {
+        "query": "[role='dialog'] h3",
+        "text": "Sorry, you lost!"
+      },
+      "scoreButton": {
+        "query": "[role='dialog'] button",
+        "text": ["Share", "Share result"]
       }
     }
   ]

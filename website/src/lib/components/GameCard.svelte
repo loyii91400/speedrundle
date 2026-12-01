@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths';
   import { categoryStyle } from '$lib/games.js';
 
   /** @type {{ game: import('$lib/games.js').Game }} */
@@ -11,7 +12,7 @@
   <div class="flex items-start justify-between gap-3">
     <a href={game.url} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3">
       <img
-        src={game.icon}
+        src={`${base}/${game.icon}`}
         alt="{game.name} icon"
         width="44"
         height="44"

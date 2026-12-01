@@ -2,7 +2,7 @@
   {
     "name": "Wordle",
     "url": "https://www.nytimes.com/games/wordle/index.html",
-    "icon": "https://www.nytimes.com/games-assets/v2/metadata/wordle-apple-touch-icon.png?v=v2504091145",
+    "icon": "game-icons/wordle.png",
     "category": "Words",
     "publisher": "The New York Times",
     "winCheck": {
@@ -27,7 +27,7 @@
   {
     "name": "Strands",
     "url": "https://www.nytimes.com/games/strands",
-    "icon": "https://www.nytimes.com/games-assets/v2/metadata/strands-apple-touch-icon.png?v=v2504101308",
+    "icon": "game-icons/strands.png",
     "category": "Words",
     "publisher": "The New York Times",
     "winCheck": {
@@ -46,7 +46,7 @@
   {
     "name": "Connections",
     "url": "https://www.nytimes.com/games/connections",
-    "icon": "https://www.nytimes.com/games-assets/v2/metadata/connections-apple-touch-icon.png?v=v2504101308",
+    "icon": "game-icons/connections.png",
     "category": "Words",
     "publisher": "The New York Times",
     "winCheck": {
@@ -71,7 +71,7 @@
   {
     "name": "Mini Crossword",
     "url": "https://minicrossword.com/",
-    "icon": "https://minicrossword.com/favicon-mini-crossword.svg",
+    "icon": "game-icons/mini-crossword.svg",
     "category": "Words",
     "publisher": "Hey, Good Game",
     "winCheck": {
@@ -90,7 +90,7 @@
   {
     "name": "Daily Word Search",
     "url": "https://games.washingtonpost.com/games/daily-word-search",
-    "icon": "https://arenacloud.cdn.arkadiumhosted.com/arenaxstorage-blob/arenax-games/WordSearch/0.46/assets/thumbs/icon_192.png",
+    "icon": "game-icons/wapo-daily-word-search.png",
     "category": "Words",
     "publisher": "The Washington Post",
     "winCheck": {
@@ -103,7 +103,7 @@
   {
     "name": "Squaredle Express",
     "url": "https://squaredle.app/?level=xp",
-    "icon": "https://squaredle.app/icons/icon-512.png",
+    "icon": "game-icons/squaredle-express.png",
     "category": "Words",
     "publisher": "Squaredle",
     "winCheck": {
@@ -119,7 +119,7 @@
   {
     "name": "Verticle",
     "url": "https://verticle.netlify.app/",
-    "icon": "https://verticle.netlify.app/logo192.png",
+    "icon": "game-icons/verticle.png",
     "category": "Words",
     "publisher": "Verticle",
     "winCheck": {
@@ -143,7 +143,7 @@
   {
     "name": "Wiki Game Daily",
     "url": "https://www.thewikigamedaily.com",
-    "icon": "https://www.thewikigamedaily.com/favicon.png",
+    "icon": "game-icons/wiki-game-daily.png",
     "category": "Trivia",
     "publisher": "The Wiki Game",
     "winCheck": {
@@ -168,7 +168,7 @@
   {
     "name": "Bandle",
     "url": "https://bandle.app/daily",
-    "icon": "https://bandle.app/favicon.ico",
+    "icon": "game-icons/bandle.ico",
     "category": "Music",
     "publisher": "Bandle",
     "winCheck": {
@@ -193,7 +193,7 @@
   {
     "name": "Tower of Questions",
     "url": "https://towerofquestions.com/",
-    "icon": "https://towerofquestions.com/favicon.ico",
+    "icon": "game-icons/tower-of-questions.ico",
     "category": "Trivia",
     "publisher": "Tower of Questions",
     "winCheck": {
@@ -223,7 +223,7 @@
   {
     "name": "Krillion",
     "url": "https://krillion.io/",
-    "icon": "https://krillion.io/icon.png",
+    "icon": "game-icons/krillion.png",
     "category": "Trivia",
     "publisher": "Krillion",
     "winCheck": {
@@ -246,7 +246,7 @@
   {
     "name": "Patch Guesser",
     "url": "https://patchguesser.site/",
-    "icon": "https://patchguesser.site/_a/icon.914b65ad77.svg",
+    "icon": "game-icons/patch-guesser.png",
     "category": "Music",
     "publisher": "Patch Guesser",
     "winCheck": {
@@ -264,7 +264,7 @@
   {
     "name": "Xordle",
     "url": "https://xordle.org/",
-    "icon": "https://xordle.org/favicon.png",
+    "icon": "game-icons/xordle.png",
     "category": "Words",
     "publisher": "Xordle",
     "winCheck": {
@@ -280,6 +280,99 @@
     "scoreButton": {
       "query": "button, [role='button']",
       "text": "Share"
+    }
+  },
+  {
+    "name": "Feudle",
+    "url": "https://googlefeud.com/feudle/",
+    "icon": "game-icons/feudle.png",
+    "category": "Words",
+    "publisher": "Google Feud",
+    "winCheck": {
+      "type": "storage",
+      "key": "gameStats",
+      "path": "currentStreak",
+      "increases": true
+    },
+    "loseCheck": {
+      "type": "storage",
+      "key": "gameStats",
+      "path": "gamesFailed",
+      "increases": true
+    },
+    "scoreButton": {
+      "query": "button, [role='button']",
+      "text": "Share"
+    }
+  },
+  {
+    "name": "Minute Cryptic",
+    "url": "https://www.minutecryptic.com/",
+    "icon": "game-icons/minute-cryptic.ico",
+    "category": "Words",
+    "publisher": "Minute Cryptic",
+    "winCheck": {
+      "query": "[data-sentry-component='ParScoreCard']",
+      "text": "you got it!"
+    },
+    "loseCheck": null,
+    "scoreButton": {
+      "query": "[data-sentry-component='ShareActions'] [aria-label='Share']"
+    }
+  },
+  {
+    "name": "Jumblie",
+    "url": "https://jumblie.com/",
+    "icon": "game-icons/jumblie.png",
+    "category": "Words",
+    "publisher": "Jumblie",
+    "winCheck": {
+      "query": "#message",
+      "text": "Yay! You found all the words in"
+    },
+    "loseCheck": {
+      "query": "#message",
+      "text": "Better luck next time!"
+    },
+    "scoreButton": {
+      "query": "#share"
+    }
+  },
+  {
+    "name": "Angle",
+    "url": "https://angle.wtf/",
+    "icon": "game-icons/angle.png",
+    "category": "Trivia",
+    "publisher": "Teuteuf Games",
+    "winCheck": {
+      "query": "[data-testid='final-screen']",
+      "text": "Solved in"
+    },
+    "loseCheck": {
+      "query": "[data-testid='final-screen']",
+      "text": "Not solved"
+    },
+    "scoreButton": {
+      "query": "[data-testid='share-copy']"
+    }
+  },
+  {
+    "name": "Nerdle",
+    "url": "https://nerdlegame.com/",
+    "icon": "game-icons/nerdle.png",
+    "category": "Trivia",
+    "publisher": "Nerdle",
+    "winCheck": {
+      "query": "[role='dialog'] h3",
+      "text": "You won"
+    },
+    "loseCheck": {
+      "query": "[role='dialog'] h3",
+      "text": "Sorry, you lost!"
+    },
+    "scoreButton": {
+      "query": "[role='dialog'] button",
+      "text": ["Share", "Share result"]
     }
   }
 ]
