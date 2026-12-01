@@ -374,5 +374,27 @@
       "query": "[role='dialog'] button",
       "text": ["Share", "Share result"]
     }
+  },
+  {
+    "name": "Mathler",
+    "url": "https://www.mathler.com/",
+    "icon": "game-icons/mathler.png",
+    "category": "Trivia",
+    "publisher": "Hey, Good Game",
+    "winCheck": {
+      "type": "storage",
+      "key": "gameStats-normal",
+      "path": "currentStreak",
+      "increases": true
+    },
+    "loseCheck": {
+      "query": ".mathler-gcm",
+      "text": "Almost had it!"
+    },
+    "scoreButton": {
+      "query": ".mathler-gcm button",
+      "text": ["Share", "Share Results"],
+      "attempts": 50
+    }
   }
 ]

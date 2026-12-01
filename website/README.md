@@ -25,6 +25,12 @@ for both this site and the extension. Each entry has:
 - Site fields: `slug`, `category`, `publisher`, `description`
 - Extension contract fields: `name`, `url`, `icon`, `winCheck`, `loseCheck`
 
+Store each game's artwork in both `static/game-icons/` and
+`../extension/public/game-icons/`, and set `icon` to its path relative to those
+public directories (for example, `game-icons/wordle.png`). The website adds its
+configured base path when rendering; the extension resolves the same path from
+its package root.
+
 For storage checks, `entryPath` selects independent puzzle states (for example
 `states.*`) and `idPath` identifies a new day when one object is reused (for
 example `gameId`). When `entryPath` is present, `path`, `idPath`, and

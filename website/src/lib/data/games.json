@@ -412,6 +412,30 @@
         "query": "[role='dialog'] button",
         "text": ["Share", "Share result"]
       }
+    },
+    {
+      "slug": "mathler",
+      "name": "Mathler",
+      "url": "https://www.mathler.com/",
+      "icon": "game-icons/mathler.png",
+      "category": "Trivia",
+      "publisher": "Hey, Good Game",
+      "description": "Find the hidden math equation in six guesses. Tile colors show which numbers and operators are in the right place, misplaced, or absent.",
+      "winCheck": {
+        "type": "storage",
+        "key": "gameStats-normal",
+        "path": "currentStreak",
+        "increases": true
+      },
+      "loseCheck": {
+        "query": ".mathler-gcm",
+        "text": "Almost had it!"
+      },
+      "scoreButton": {
+        "query": ".mathler-gcm button",
+        "text": ["Share", "Share Results"],
+        "attempts": 50
+      }
     }
   ]
 }
