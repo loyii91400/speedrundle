@@ -616,6 +616,34 @@
         "text": "Share",
         "attempts": 50
       }
+    },
+    {
+      "slug": "travle",
+      "name": "Travle",
+      "url": "https://travle.earth/?travle-lang=en",
+      "icon": "game-icons/travle.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Teuteuf Games",
+      "description": "Connect two countries by naming every country you would pass through, using as few guesses as possible on a new daily route.",
+      "winCheck": {
+        "type": "storage",
+        "key": "travle-game-state",
+        "idPath": "puzzleIx",
+        "path": "gameProgress",
+        "equals": "won"
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "travle-game-state",
+        "idPath": "puzzleIx",
+        "path": "gameProgress",
+        "equals": "lost"
+      },
+      "scoreButton": {
+        "query": ".endgame-buttons-grid button",
+        "text": "Share with friends",
+        "attempts": 50
+      }
     }
   ]
 }
