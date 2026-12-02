@@ -693,6 +693,27 @@
       "scoreButton": {
         "query": "#share_lnk"
       }
+    },
+    {
+      "slug": "pokedoku",
+      "name": "PokeDoku",
+      "url": "https://pokedoku.com/",
+      "icon": "game-icons/pokedoku.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Doku Games",
+      "description": "Fill a 3×3 grid with Pokémon that match every row and column category before you run out of guesses.",
+      "winCheck": {
+        "query": "[role='dialog']",
+        "text": "Congrats! You solved them all!"
+      },
+      "loseCheck": {
+        "query": "[role='dialog']",
+        "text": "You have run out of guesses!"
+      },
+      "scoreButton": {
+        "query": "[aria-label='share-copy']",
+        "attempts": 50
+      }
     }
   ]
 }

@@ -56,7 +56,8 @@
         "https://games.oec.world/*",
         "https://travle.earth/*",
         "https://www.foodguessr.com/*",
-        "https://squirdle.fireblend.com/*"
+        "https://squirdle.fireblend.com/*",
+        "https://pokedoku.com/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -90,7 +91,8 @@
         "https://games.oec.world/*",
         "https://travle.earth/*",
         "https://www.foodguessr.com/*",
-        "https://squirdle.fireblend.com/*"
+        "https://squirdle.fireblend.com/*",
+        "https://pokedoku.com/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",

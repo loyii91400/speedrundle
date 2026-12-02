@@ -631,5 +631,24 @@
     "scoreButton": {
       "query": "#share_lnk"
     }
+  },
+  {
+    "name": "PokeDoku",
+    "url": "https://pokedoku.com/",
+    "icon": "game-icons/pokedoku.png",
+    "categories": ["Trivia", "Logic"],
+    "publisher": "Doku Games",
+    "winCheck": {
+      "query": "[role='dialog']",
+      "text": "Congrats! You solved them all!"
+    },
+    "loseCheck": {
+      "query": "[role='dialog']",
+      "text": "You have run out of guesses!"
+    },
+    "scoreButton": {
+      "query": "[aria-label='share-copy']",
+      "attempts": 50
+    }
   }
 ]
