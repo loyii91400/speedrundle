@@ -54,7 +54,8 @@
         "https://worldle.teuteuf.fr/*",
         "https://globle-game.com/*",
         "https://games.oec.world/*",
-        "https://travle.earth/*"
+        "https://travle.earth/*",
+        "https://www.foodguessr.com/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -86,7 +87,8 @@
         "https://worldle.teuteuf.fr/*",
         "https://globle-game.com/*",
         "https://games.oec.world/*",
-        "https://travle.earth/*"
+        "https://travle.earth/*",
+        "https://www.foodguessr.com/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",

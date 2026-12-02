@@ -586,5 +586,25 @@
       "text": "Share with friends",
       "attempts": 50
     }
+  },
+  {
+    "name": "FoodGuessr",
+    "url": "https://www.foodguessr.com/game/daily",
+    "icon": "game-icons/foodguessr.png",
+    "categories": ["Trivia"],
+    "publisher": "FoodGuessr",
+    "winCheck": {
+      "type": "storage",
+      "key": "daily-game-storage",
+      "idPath": "state.daily.id",
+      "path": "state.gameOver",
+      "equals": true
+    },
+    "loseCheck": null,
+    "scoreButton": {
+      "query": "[data-testid='share-results-button']",
+      "text": "Share Results",
+      "attempts": 50
+    }
   }
 ]
