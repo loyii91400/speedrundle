@@ -233,6 +233,29 @@ test('a newly created matching daily entry is eligible after arming', () => {
   assert.deepEqual(harness.statuses(), ['WIN']);
 });
 
+test('a presence check detects a newly completed daily entry', () => {
+  const key = 'minigolfle-game-results';
+  const harness = createHarness({
+    [key]: [{ day: 1, strokes: 12, replay: 'old-replay' }],
+  });
+  arm(harness, {
+    type: 'storage',
+    key,
+    entryPath: '*',
+    idPath: 'day',
+    path: 'strokes',
+    exists: true,
+  });
+  assert.deepEqual(harness.statuses(), []);
+
+  harness.set(key, [
+    { day: 1, strokes: 12, replay: 'old-replay' },
+    { day: 2, strokes: 10, replay: 'new-replay' },
+  ]);
+  harness.api.scan(null);
+  assert.deepEqual(harness.statuses(), ['WIN']);
+});
+
 test('Bandle detects a new daily gameId even when the old win never clears', () => {
   const harness = createHarness({
     status: { gameId: 100, win: true, loose: false },

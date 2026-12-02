@@ -35,7 +35,9 @@ For `storage` and `cookies` checks, `entryPath` selects independent puzzle state
 `states.*`) and `idPath` identifies a new day when one object is reused (for
 example `gameId`). When `entryPath` is present, `path`, `idPath`, and
 `counterPath` are relative to it. Use `increases` only for cumulative counters
-such as Wiki Game Daily's `daysCompleted`, not for a daily game ID.
+such as Wiki Game Daily's `daysCompleted`, not for a daily game ID. Use `exists`
+when the appearance of a completion record itself is the win condition, as with
+Minigolfle's daily result entries.
 
 The `cookies` type reads page-visible cookies instead of `localStorage`, parsing JSON
 values and also accepting plain strings. Use `idKey` when the daily identity lives in a

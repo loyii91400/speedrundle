@@ -179,8 +179,9 @@ function normalizeStorageCheck(check) {
 // visible cookies. `key` reads one entry; `keyPrefix` scans matching entries.
 // `entryPath` identifies independent puzzle states. `idPath` identifies a new
 // day within each state, while optional `idKey` reads that identity from a
-// second key in the same source. `equals` matches a fixed value; `increases`
-// requires a fresh numeric counter.
+// second key in the same source. `equals` matches a fixed value, `exists`
+// detects any value appearing at `path`, and `increases` requires a fresh
+// numeric counter.
 function cookieEntries() {
   const entries = [];
   for (const part of document.cookie.split(';')) {
@@ -328,6 +329,7 @@ function storageEntryBaseline(check, entry) {
 }
 
 function matchesStorageEntry(check, entry, baseline = 0) {
+  if (check.exists) return entry.values.length > 0;
   const increased = check.counterPath
     ? entry.counterValues?.some((v) => Number.isFinite(v) && v > baseline)
     : entry.values.some((v) => Number.isFinite(v) && v > baseline);
@@ -472,9 +474,11 @@ function checkStorageCondition(field, status) {
       continue;
     }
     if (matched) {
-      const comparison = check.increases
-        ? `${check.counterPath ?? check.path} increased above ${formatValue(watched.baseline)}${check.counterPath ? `; ${check.path} === ${formatValue(check.equals)}` : ''}`
-        : `${check.path} === ${formatValue(check.equals)}`;
+      const comparison = check.exists
+        ? `${check.path} exists`
+        : check.increases
+          ? `${check.counterPath ?? check.path} increased above ${formatValue(watched.baseline)}${check.counterPath ? `; ${check.path} === ${formatValue(check.equals)}` : ''}`
+          : `${check.path} === ${formatValue(check.equals)}`;
       log(`${status} storage condition fired at ${entry.slot}: ${comparison}`);
       sendResult(status);
       return;

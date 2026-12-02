@@ -57,7 +57,8 @@
         "https://travle.earth/*",
         "https://www.foodguessr.com/*",
         "https://squirdle.fireblend.com/*",
-        "https://pokedoku.com/*"
+        "https://pokedoku.com/*",
+        "https://minigolfle.com/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -92,7 +93,8 @@
         "https://travle.earth/*",
         "https://www.foodguessr.com/*",
         "https://squirdle.fireblend.com/*",
-        "https://pokedoku.com/*"
+        "https://pokedoku.com/*",
+        "https://minigolfle.com/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",

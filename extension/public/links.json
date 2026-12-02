@@ -650,5 +650,26 @@
       "query": "[aria-label='share-copy']",
       "attempts": 50
     }
+  },
+  {
+    "name": "Minigolfle",
+    "url": "https://minigolfle.com/",
+    "icon": "game-icons/minigolfle.svg",
+    "categories": ["Logic"],
+    "publisher": "Daniel Brandão",
+    "winCheck": {
+      "type": "storage",
+      "key": "minigolfle-game-results",
+      "entryPath": "*",
+      "idPath": "day",
+      "path": "strokes",
+      "exists": true
+    },
+    "loseCheck": null,
+    "scoreButton": {
+      "query": ".end-screen.popup button",
+      "text": "SHARE",
+      "attempts": 50
+    }
   }
 ]
