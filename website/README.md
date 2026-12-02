@@ -31,11 +31,16 @@ public directories (for example, `game-icons/wordle.png`). The website adds its
 configured base path when rendering; the extension resolves the same path from
 its package root.
 
-For storage checks, `entryPath` selects independent puzzle states (for example
+For `storage` and `cookies` checks, `entryPath` selects independent puzzle states (for example
 `states.*`) and `idPath` identifies a new day when one object is reused (for
 example `gameId`). When `entryPath` is present, `path`, `idPath`, and
 `counterPath` are relative to it. Use `increases` only for cumulative counters
 such as Wiki Game Daily's `daysCompleted`, not for a daily game ID.
+
+The `cookies` type reads page-visible cookies instead of `localStorage`, parsing JSON
+values and also accepting plain strings. Use `idKey` when the daily identity lives in a
+second key in the same source (for example Squirdle's `d_secret_poke`). `idPath` is
+optional for `idKey`; without it, the entire value identifies the puzzle.
 
 Categories are listed in the `categories` array at the top of `games.json`, and each game's
 `categories` array can contain any number of them. Colors are assigned automatically from a

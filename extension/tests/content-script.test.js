@@ -8,7 +8,7 @@ const source = readFileSync(
   'utf8'
 );
 
-function createHarness(initialStorage = {}) {
+function createHarness(initialStorage = {}, initialCookies = {}) {
   const localStorage = {
     getItem(key) {
       return Object.hasOwn(this, key) ? this[key] : null;
@@ -22,7 +22,17 @@ function createHarness(initialStorage = {}) {
   const dispatchedEvents = [];
   const timeouts = [];
   const windowListeners = {};
-  const document = { querySelectorAll: () => [] };
+  const document = { querySelectorAll: () => [], cookie: '' };
+  const cookies = new Map();
+  function setCookie(key, value) {
+    cookies.set(key, typeof value === 'string' ? value : JSON.stringify(value));
+    document.cookie = [...cookies]
+      .map(([name, cookieValue]) => `${name}=${cookieValue}`)
+      .join('; ');
+  }
+  for (const [key, value] of Object.entries(initialCookies)) {
+    setCookie(key, value);
+  }
   const window = {
     addEventListener(type, listener) {
       windowListeners[type] = listener;
@@ -92,6 +102,7 @@ function createHarness(initialStorage = {}) {
     set(key, value) {
       localStorage[key] = JSON.stringify(value);
     },
+    setCookie,
     statuses() {
       return messages.map((message) => message.data.status);
     },
@@ -118,6 +129,22 @@ const wordleWin = {
   entryPath: 'states.*',
   path: 'data.status',
   equals: 'WIN',
+};
+
+const squirdleWin = {
+  type: 'cookies',
+  key: 'd_guessesv2',
+  entryPath: '*',
+  idKey: 'd_secret_poke',
+  path: 'mosaic',
+  equals: '11111',
+};
+const squirdleLose = {
+  type: 'cookies',
+  key: 'd_guessesv2',
+  idKey: 'd_secret_poke',
+  path: '8.mosaic.length',
+  equals: 5,
 };
 
 test('a historical NYT win does not block the current puzzle win', () => {
@@ -240,6 +267,44 @@ test('learning an initially missing Bandle gameId does not rearm a stale win', (
   assert.deepEqual(harness.statuses(), []);
 
   harness.set('status', { gameId: 101, win: true, loose: false });
+  harness.api.scan(null);
+  assert.deepEqual(harness.statuses(), ['WIN']);
+});
+
+test('cookies report a Squirdle win before a ninth-guess loss', () => {
+  const harness = createHarness({}, { d_secret_poke: '1' });
+  arm(harness, squirdleWin, squirdleLose);
+  const guesses = Array.from({ length: 9 }, () => ({ mosaic: '55555' }));
+  guesses[8].mosaic = '11111';
+  harness.setCookie('d_guessesv2', guesses);
+  harness.api.scan(null);
+  assert.deepEqual(harness.statuses(), ['WIN']);
+});
+
+test('cookies report a Squirdle loss on the ninth incorrect guess', () => {
+  const harness = createHarness({}, { d_secret_poke: '1' });
+  arm(harness, squirdleWin, squirdleLose);
+  harness.setCookie(
+    'd_guessesv2',
+    Array.from({ length: 9 }, () => ({ mosaic: '55555' }))
+  );
+  harness.api.scan(null);
+  assert.deepEqual(harness.statuses(), ['LOSE']);
+});
+
+test('cookie idKey detects a new daily when the old win never clears', () => {
+  const harness = createHarness(
+    {},
+    {
+      d_guessesv2: [{ mosaic: '11111' }],
+      d_secret_poke: '1',
+    }
+  );
+  arm(harness, squirdleWin, squirdleLose);
+  assert.deepEqual(harness.statuses(), []);
+
+  harness.setCookie('d_secret_poke', '2');
+  harness.setCookie('d_guessesv2', [{ mosaic: '11111' }]);
   harness.api.scan(null);
   assert.deepEqual(harness.statuses(), ['WIN']);
 });

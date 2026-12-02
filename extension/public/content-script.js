@@ -150,11 +150,15 @@ function pathSegments(path) {
   return path ? path.split('.') : [];
 }
 
+function isStorageCheck(check) {
+  return check?.type === 'storage' || check?.type === 'cookies';
+}
+
 // Checks saved by older versions put wildcards in `path`. Interpret everything
 // through the last wildcard as entryPath so those saved puzzles get the same
 // per-day behavior after the extension updates.
 function normalizeStorageCheck(check) {
-  if (check?.type !== 'storage' || check.entryPath) return check;
+  if (!isStorageCheck(check) || check.entryPath) return check;
   const segments = pathSegments(check.path);
   const wildcard = segments.lastIndexOf('*');
   if (wildcard === -1) return check;
@@ -167,21 +171,58 @@ function normalizeStorageCheck(check) {
     entryPath,
     path: segments.slice(wildcard + 1).join('.'),
     counterPath: relativePath(check.counterPath),
-    idPath: relativePath(check.idPath),
+    idPath: check.idKey ? check.idPath : relativePath(check.idPath),
   };
 }
 
-// Storage checks read values the game itself writes to localStorage (shared
-// with content scripts). `key` reads one entry; `keyPrefix` scans every entry
-// whose key starts with the prefix. `entryPath` identifies independent puzzle
-// states, and `idPath` identifies a new day when one storage object is reused.
-// `equals` matches a fixed value; `increases` requires a fresh numeric counter.
+// Storage checks read values the game itself writes to localStorage or page-
+// visible cookies. `key` reads one entry; `keyPrefix` scans matching entries.
+// `entryPath` identifies independent puzzle states. `idPath` identifies a new
+// day within each state, while optional `idKey` reads that identity from a
+// second key in the same source. `equals` matches a fixed value; `increases`
+// requires a fresh numeric counter.
+function cookieEntries() {
+  const entries = [];
+  for (const part of document.cookie.split(';')) {
+    const separator = part.indexOf('=');
+    if (separator === -1) continue;
+    const key = part.slice(0, separator).trim();
+    if (!key) continue;
+    let value = part.slice(separator + 1);
+    try {
+      value = decodeURIComponent(value);
+    } catch {}
+    entries.push([key, value]);
+  }
+  return entries;
+}
+
+function readStorageValue(check, key) {
+  let raw;
+  if (check.type === 'cookies') {
+    raw = cookieEntries().find(([name]) => name === key)?.[1] ?? null;
+  } else {
+    raw = localStorage.getItem(key);
+  }
+  if (raw === null) return { found: false };
+  try {
+    return { found: true, value: JSON.parse(raw) };
+  } catch (error) {
+    // Cookie checks also support plain string values; localStorage retains its
+    // original JSON-only behavior so malformed game state remains diagnosable.
+    if (check.type === 'cookies') return { found: true, value: raw };
+    return { found: true, error: String(error) };
+  }
+}
+
 function storageKeys(check) {
   if (check.key) return [check.key];
   if (check.keyPrefix) {
-    return Object.keys(localStorage).filter((k) =>
-      k.startsWith(check.keyPrefix)
-    );
+    const keys =
+      check.type === 'cookies'
+        ? cookieEntries().map(([key]) => key)
+        : Object.keys(localStorage);
+    return keys.filter((key) => key.startsWith(check.keyPrefix));
   }
   return [];
 }
@@ -190,43 +231,59 @@ function storageKeys(check) {
 // slot identifies its location; its identity changes when idPath changes.
 function collectStorageEntries(check) {
   const out = [];
+  const idEntry = check.idKey ? readStorageValue(check, check.idKey) : null;
+  const ids =
+    idEntry?.found && !idEntry.error
+      ? readPath(idEntry.value, pathSegments(check.idPath)).filter(
+          (value) => value !== undefined
+        )
+      : [];
+  const keyIdentity = check.idKey
+    ? ids.length
+      ? JSON.stringify(ids)
+      : null
+    : undefined;
+
   for (const key of storageKeys(check)) {
-    const raw = localStorage.getItem(key);
-    if (raw === null) continue;
-    try {
-      const parsed = JSON.parse(raw);
-      const entries = check.entryPath
-        ? readEntryPath(parsed, pathSegments(check.entryPath))
-        : [{ path: [], value: parsed }];
-      for (const entry of entries) {
-        const ids = check.idPath
-          ? readPath(entry.value, pathSegments(check.idPath)).filter(
-              (v) => v !== undefined
-            )
-          : [];
-        out.push({
-          key,
-          entryPath: entry.path.join('.'),
-          slot: JSON.stringify([key, entry.path]),
-          identity: check.idPath
-            ? ids.length
-              ? JSON.stringify(ids)
-              : null
-            : JSON.stringify(entry.path),
-          values: readPath(entry.value, pathSegments(check.path)),
-          counterValues: check.counterPath
-            ? readPath(entry.value, pathSegments(check.counterPath))
-            : undefined,
-        });
-      }
-    } catch (e) {
+    const stored = readStorageValue(check, key);
+    if (!stored.found) continue;
+    if (stored.error) {
       out.push({
         key,
         entryPath: '',
         slot: JSON.stringify([key, []]),
         identity: null,
         values: [],
-        error: String(e),
+        error: stored.error,
+      });
+      continue;
+    }
+
+    const entries = check.entryPath
+      ? readEntryPath(stored.value, pathSegments(check.entryPath))
+      : [{ path: [], value: stored.value }];
+    for (const entry of entries) {
+      const entryIds =
+        !check.idKey && check.idPath
+          ? readPath(entry.value, pathSegments(check.idPath)).filter(
+              (value) => value !== undefined
+            )
+          : [];
+      out.push({
+        key,
+        entryPath: entry.path.join('.'),
+        slot: JSON.stringify([key, entry.path]),
+        identity: check.idKey
+          ? keyIdentity
+          : check.idPath
+            ? entryIds.length
+              ? JSON.stringify(entryIds)
+              : null
+            : JSON.stringify(entry.path),
+        values: readPath(entry.value, pathSegments(check.path)),
+        counterValues: check.counterPath
+          ? readPath(entry.value, pathSegments(check.counterPath))
+          : undefined,
       });
     }
   }
@@ -241,7 +298,9 @@ function formatValue(v) {
 // One-line description of everything a storage check sees right now.
 function storageReport(check) {
   const found = collectStorageEntries(check);
-  if (found.length === 0) return 'no localStorage keys match yet';
+  if (found.length === 0) {
+    return `no ${check.type === 'cookies' ? 'cookies' : 'localStorage keys'} match yet`;
+  }
   return found
     .map((f) => {
       if (f.error) return `${f.key} → parse error: ${f.error}`;
@@ -281,7 +340,7 @@ function matchesStorageEntry(check, entry, baseline = 0) {
 // cannot prevent today's separate state from becoming ready and firing.
 function createStorageWatch(check) {
   const watch = new Map();
-  if (check?.type !== 'storage') return watch;
+  if (!isStorageCheck(check)) return watch;
   for (const entry of collectStorageEntries(check)) {
     watch.set(entry.slot, {
       identity: entry.identity,
@@ -357,7 +416,7 @@ function captureScore(check, attemptsRemaining = check?.attempts ?? 20) {
 
 // DOM checks only. Storage checks are handled by checkStorageCondition.
 function checkCondition(check, mutationType, status) {
-  if (!check || check.type === 'storage' || done) return;
+  if (!check || isStorageCheck(check) || done) return;
   // mutationType null = initial sweep or poll: ignore the configured filter.
   if (mutationType && check.mutationType && check.mutationType !== mutationType)
     return;
@@ -380,7 +439,7 @@ function checkCondition(check, mutationType, status) {
 // their watch state so a temporarily removed stale result cannot rearm itself.
 function checkStorageCondition(field, status) {
   const check = puzzleState?.[field];
-  if (!check || check.type !== 'storage' || done) return;
+  if (!check || !isStorageCheck(check) || done) return;
   const report = storageReport(check);
   const reportKey = field === 'winCheck' ? 'win' : 'lose';
   if (report !== lastStorageReport[reportKey]) {
@@ -441,8 +500,8 @@ function scheduleScan(mutationType) {
 function scan(mutationType) {
   checkCondition(puzzleState?.winCheck, mutationType, 'WIN');
   checkCondition(puzzleState?.loseCheck, mutationType, 'LOSE');
-  // localStorage writes don't fire DOM mutations, so storage checks only run
-  // on the initial sweep and the poll.
+  // localStorage and cookie writes don't fire DOM mutations, so storage checks
+  // only run on the initial sweep and the poll.
   if (mutationType === null) {
     checkStorageCondition('winCheck', 'WIN');
     checkStorageCondition('loseCheck', 'LOSE');
@@ -459,10 +518,10 @@ function logHeartbeat() {
     ['lose', puzzleState.loseCheck, puzzleState.loseWatch],
   ]) {
     if (!check) continue;
-    if (check.type === 'storage') {
+    if (isStorageCheck(check)) {
       const stale = [...watch.values()].filter((entry) => !entry.ready).length;
       parts.push(
-        `${label}: storage [${storageReport(check)}]${stale ? ` (${stale} stale ${stale === 1 ? 'entry' : 'entries'} ignored)` : ''}`
+        `${label}: ${check.type} [${storageReport(check)}]${stale ? ` (${stale} stale ${stale === 1 ? 'entry' : 'entries'} ignored)` : ''}`
       );
     } else {
       const n = countDomMatches(check);
@@ -497,7 +556,7 @@ function arm(puzzle, key) {
     subtree: true,
     characterData: true,
   });
-  const hasStorage = [winCheck, loseCheck].some((c) => c?.type === 'storage');
+  const hasStorage = [winCheck, loseCheck].some(isStorageCheck);
   if (hasStorage) pollInterval = setInterval(() => scan(null), 100);
   heartbeatInterval = setInterval(logHeartbeat, 5000);
 
@@ -515,15 +574,15 @@ function arm(puzzle, key) {
       log(`${label}: none configured`);
       continue;
     }
-    if (check.type === 'storage') {
+    if (isStorageCheck(check)) {
       const keys = storageKeys(check);
       log(
-        `${label}: storage ${check.key ?? check.keyPrefix} — keys present:`,
+        `${label}: ${check.type} ${check.key ?? check.keyPrefix} — keys present:`,
         keys
       );
       if (keys.length === 0) {
         warn(
-          `${label}: no localStorage keys match "${check.key ?? check.keyPrefix}" YET — will keep polling in case the game writes them after load`
+          `${label}: no ${check.type === 'cookies' ? 'cookies' : 'localStorage keys'} match "${check.key ?? check.keyPrefix}" YET — will keep polling in case the game writes them after load`
         );
       }
     } else {

@@ -8,7 +8,7 @@ Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/
 
 - The extension's **side panel** (a Svelte app) drives the run: it opens each puzzle in a tab, tracks the timer, and records splits.
 - Game results are captured automatically after completion using each game's configurable `scoreButton` rule in `website/src/lib/data/games.json`. The copied result text and split time are saved beside each puzzle for the **current run only**, along with the final time. Starting or resetting a run replaces that saved state. Manual Share clicks remain available as a fallback.
-- A **content script** is injected into supported puzzle sites. When the tab shows the current puzzle, it watches for the configured win/lose condition — either a DOM element (e.g. a "Congratulations!" heading) or a value the game writes to `localStorage` — and reports `GAME_FINISHED` back to the side panel.
+- A **content script** is injected into supported puzzle sites. When the tab shows the current puzzle, it watches for the configured win/lose condition — either a DOM element (e.g. a "Congratulations!" heading) or a value the game writes to `localStorage` or page-visible cookies — and reports `GAME_FINISHED` back to the side panel.
 - Closing the puzzle tab counts as a DNF. Pausing opens an interstitial tab so you can't peek at the puzzle.
 
 Puzzle definitions live in `extension/public/links.json`; each entry declares its URL, icon, and win/lose checks.

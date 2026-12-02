@@ -45,7 +45,8 @@
         "https://globle-game.com/*",
         "https://games.oec.world/*",
         "https://travle.earth/*",
-        "https://www.foodguessr.com/*"
+        "https://www.foodguessr.com/*",
+        "https://squirdle.fireblend.com/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -78,7 +79,8 @@
         "https://globle-game.com/*",
         "https://games.oec.world/*",
         "https://travle.earth/*",
-        "https://www.foodguessr.com/*"
+        "https://www.foodguessr.com/*",
+        "https://squirdle.fireblend.com/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",

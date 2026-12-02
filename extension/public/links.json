@@ -606,5 +606,30 @@
       "text": "Share Results",
       "attempts": 50
     }
+  },
+  {
+    "name": "Squirdle Daily",
+    "url": "https://squirdle.fireblend.com/daily.html",
+    "icon": "game-icons/squirdle.ico",
+    "categories": ["Trivia", "Logic"],
+    "publisher": "Fireblend",
+    "winCheck": {
+      "type": "cookies",
+      "key": "d_guessesv2",
+      "entryPath": "*",
+      "idKey": "d_secret_poke",
+      "path": "mosaic",
+      "equals": "11111"
+    },
+    "loseCheck": {
+      "type": "cookies",
+      "key": "d_guessesv2",
+      "idKey": "d_secret_poke",
+      "path": "8.mosaic.length",
+      "equals": 5
+    },
+    "scoreButton": {
+      "query": "#share_lnk"
+    }
   }
 ]
