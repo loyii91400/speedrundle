@@ -522,6 +522,100 @@
         "equals": 3
       },
       "scoreButton": null
+    },
+    {
+      "slug": "chess-daily-puzzle",
+      "name": "Chess.com Daily Puzzle",
+      "url": "https://www.chess.com/daily-chess-puzzle",
+      "icon": "game-icons/chess-daily-puzzle.png",
+      "categories": ["Logic"],
+      "publisher": "Chess.com",
+      "description": "Solve a daily chess tactic by finding the best sequence of moves. Puzzles get harder throughout the week.",
+      "winCheck": {
+        "query": ".daily-puzzle-success-modal-component",
+        "text": ""
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": ".daily-puzzle-success-modal-share-button"
+      }
+    },
+    {
+      "slug": "worldle",
+      "name": "Worldle",
+      "url": "https://worldle.teuteuf.fr/",
+      "icon": "game-icons/worldle.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Teuteuf Games",
+      "description": "Guess the country or territory from its silhouette in six tries, using distance, direction, and proximity clues.",
+      "winCheck": {
+        "type": "storage",
+        "key": "guesses",
+        "entryPath": "*.*",
+        "path": "distance",
+        "equals": 0
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "guesses",
+        "entryPath": "*",
+        "path": "5.distance",
+        "increases": true
+      },
+      "scoreButton": {
+        "query": "button, [role='button']",
+        "text": "Share",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "globle",
+      "name": "Globle",
+      "url": "https://globle-game.com/",
+      "icon": "game-icons/globle.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Abe Train",
+      "description": "Find the daily mystery country in as few guesses as possible. Each guess appears on the globe with hotter colors as you get closer.",
+      "winCheck": {
+        "type": "storage",
+        "key": "statistics",
+        "path": "gamesWon",
+        "increases": true
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": "button, [role='button']",
+        "text": "Share",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "tradle",
+      "name": "Tradle",
+      "url": "https://games.oec.world/en/tradle/",
+      "icon": "game-icons/tradle.ico",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Observatory of Economic Complexity",
+      "description": "Guess the country from a treemap of its exports in six tries, using distance, direction, and proximity clues.",
+      "winCheck": {
+        "type": "storage",
+        "key": "guesses",
+        "entryPath": "*.*",
+        "path": "distance",
+        "equals": 0
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "guesses",
+        "entryPath": "*",
+        "path": "5.distance",
+        "increases": true
+      },
+      "scoreButton": {
+        "query": "button, [role='button']",
+        "text": "Share",
+        "attempts": 50
+      }
     }
   ]
 }

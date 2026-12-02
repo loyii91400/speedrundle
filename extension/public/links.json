@@ -474,5 +474,91 @@
       "equals": 3
     },
     "scoreButton": null
+  },
+  {
+    "name": "Chess.com Daily Puzzle",
+    "url": "https://www.chess.com/daily-chess-puzzle",
+    "icon": "game-icons/chess-daily-puzzle.png",
+    "categories": ["Logic"],
+    "publisher": "Chess.com",
+    "winCheck": {
+      "query": ".daily-puzzle-success-modal-component",
+      "text": ""
+    },
+    "loseCheck": null,
+    "scoreButton": {
+      "query": ".daily-puzzle-success-modal-share-button"
+    }
+  },
+  {
+    "name": "Worldle",
+    "url": "https://worldle.teuteuf.fr/",
+    "icon": "game-icons/worldle.png",
+    "categories": ["Trivia", "Logic"],
+    "publisher": "Teuteuf Games",
+    "winCheck": {
+      "type": "storage",
+      "key": "guesses",
+      "entryPath": "*.*",
+      "path": "distance",
+      "equals": 0
+    },
+    "loseCheck": {
+      "type": "storage",
+      "key": "guesses",
+      "entryPath": "*",
+      "path": "5.distance",
+      "increases": true
+    },
+    "scoreButton": {
+      "query": "button, [role='button']",
+      "text": "Share",
+      "attempts": 50
+    }
+  },
+  {
+    "name": "Globle",
+    "url": "https://globle-game.com/",
+    "icon": "game-icons/globle.png",
+    "categories": ["Trivia", "Logic"],
+    "publisher": "Abe Train",
+    "winCheck": {
+      "type": "storage",
+      "key": "statistics",
+      "path": "gamesWon",
+      "increases": true
+    },
+    "loseCheck": null,
+    "scoreButton": {
+      "query": "button, [role='button']",
+      "text": "Share",
+      "attempts": 50
+    }
+  },
+  {
+    "name": "Tradle",
+    "url": "https://games.oec.world/en/tradle/",
+    "icon": "game-icons/tradle.ico",
+    "categories": ["Trivia", "Logic"],
+    "publisher": "Observatory of Economic Complexity",
+    "winCheck": {
+      "type": "storage",
+      "key": "guesses",
+      "entryPath": "*.*",
+      "path": "distance",
+      "equals": 0
+    },
+    "loseCheck": {
+      "type": "storage",
+      "key": "guesses",
+      "entryPath": "*",
+      "path": "5.distance",
+      "increases": true
+    },
+    "scoreButton": {
+      "query": "button, [role='button']",
+      "text": "Share",
+      "attempts": 50
+    }
   }
 ]

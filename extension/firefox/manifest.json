@@ -49,7 +49,11 @@
         "https://dodeku.com/*",
         "https://www.padlockgame.net/*",
         "https://urbanstats.org/*",
-        "https://sudoku.com/*"
+        "https://sudoku.com/*",
+        "https://www.chess.com/*",
+        "https://worldle.teuteuf.fr/*",
+        "https://globle-game.com/*",
+        "https://games.oec.world/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -76,7 +80,11 @@
         "https://dodeku.com/*",
         "https://www.padlockgame.net/*",
         "https://urbanstats.org/*",
-        "https://sudoku.com/*"
+        "https://sudoku.com/*",
+        "https://www.chess.com/*",
+        "https://worldle.teuteuf.fr/*",
+        "https://globle-game.com/*",
+        "https://games.oec.world/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",
