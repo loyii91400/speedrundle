@@ -251,8 +251,11 @@
       "publisher": "Krillion",
       "description": "Seven prompts a day, same for everyone. Rare answers sink you deeper. Obvious ones barely count.",
       "winCheck": {
-        "query": "span.text-drift",
-        "text": " complete"
+        "type": "storage",
+        "keySuffix": "krillion:stats:v1",
+        "entryPath": "history.*",
+        "path": "dayNumber",
+        "exists": true
       },
       "loseCheck": null,
       "scoreButton": {
@@ -344,8 +347,12 @@
       "publisher": "Minute Cryptic",
       "description": "Solve one cryptic crossword clue each day, with optional hints and letter reveals to help you learn as you go.",
       "winCheck": {
-        "query": "[data-sentry-component='ParScoreCard']",
-        "text": "you got it!"
+        "type": "storage",
+        "key": "mc-daily-solves-2",
+        "entryPath": "*",
+        "idPath": "ds",
+        "path": "ct",
+        "exists": true
       },
       "loseCheck": null,
       "scoreButton": {
@@ -361,12 +368,17 @@
       "publisher": "Jumblie",
       "description": "Find four hidden words in a jumble of letters as quickly as possible. Each word is color-coded by length, with a new puzzle every day.",
       "winCheck": {
-        "query": "#message",
-        "text": "Yay! You found all the words in"
+        "type": "storage",
+        "key": "autosave",
+        "path": "currentLetters.length",
+        "idPath": "savedDate",
+        "equals": 0
       },
       "loseCheck": {
-        "query": "#message",
-        "text": "Better luck next time!"
+        "type": "storage",
+        "key": "totalDaysPlayed",
+        "path": "",
+        "increases": true
       },
       "scoreButton": {
         "query": "#share"
@@ -490,8 +502,11 @@
       "publisher": "Urban Stats",
       "description": "Compare two places and decide which has the higher value in a daily geography and statistics quiz.",
       "winCheck": {
-        "query": "#quiz-result-summary-words",
-        "text": ""
+        "type": "storage",
+        "key": "quiz_history",
+        "entryPath": "*",
+        "path": "correct_pattern.length",
+        "equals": 5
       },
       "loseCheck": null,
       "scoreButton": {

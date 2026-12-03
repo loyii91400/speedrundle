@@ -227,8 +227,11 @@
     "categories": ["Trivia"],
     "publisher": "Krillion",
     "winCheck": {
-      "query": "span.text-drift",
-      "text": " complete"
+      "type": "storage",
+      "keySuffix": "krillion:stats:v1",
+      "entryPath": "history.*",
+      "path": "dayNumber",
+      "exists": true
     },
     "loseCheck": null,
     "scoreButton": {
@@ -312,8 +315,12 @@
     "categories": ["Words", "Logic"],
     "publisher": "Minute Cryptic",
     "winCheck": {
-      "query": "[data-sentry-component='ParScoreCard']",
-      "text": "you got it!"
+      "type": "storage",
+      "key": "mc-daily-solves-2",
+      "entryPath": "*",
+      "idPath": "ds",
+      "path": "ct",
+      "exists": true
     },
     "loseCheck": null,
     "scoreButton": {
@@ -327,12 +334,17 @@
     "categories": ["Words"],
     "publisher": "Jumblie",
     "winCheck": {
-      "query": "#message",
-      "text": "Yay! You found all the words in"
+      "type": "storage",
+      "key": "autosave",
+      "path": "currentLetters.length",
+      "idPath": "savedDate",
+      "equals": 0
     },
     "loseCheck": {
-      "query": "#message",
-      "text": "Better luck next time!"
+      "type": "storage",
+      "key": "totalDaysPlayed",
+      "path": "",
+      "increases": true
     },
     "scoreButton": {
       "query": "#share"
@@ -444,8 +456,11 @@
     "categories": ["Trivia"],
     "publisher": "Urban Stats",
     "winCheck": {
-      "query": "#quiz-result-summary-words",
-      "text": ""
+      "type": "storage",
+      "key": "quiz_history",
+      "entryPath": "*",
+      "path": "correct_pattern.length",
+      "equals": 5
     },
     "loseCheck": null,
     "scoreButton": {
