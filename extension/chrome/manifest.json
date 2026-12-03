@@ -48,7 +48,8 @@
         "https://www.foodguessr.com/*",
         "https://squirdle.fireblend.com/*",
         "https://pokedoku.com/*",
-        "https://minigolfle.com/*"
+        "https://minigolfle.com/*",
+        "https://www.gamedle.wtf/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -84,7 +85,8 @@
         "https://www.foodguessr.com/*",
         "https://squirdle.fireblend.com/*",
         "https://pokedoku.com/*",
-        "https://minigolfle.com/*"
+        "https://minigolfle.com/*",
+        "https://www.gamedle.wtf/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",

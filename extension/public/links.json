@@ -671,5 +671,43 @@
       "text": "SHARE",
       "attempts": 50
     }
+  },
+  {
+    "name": "Gamedle Classic",
+    "url": "https://www.gamedle.wtf/classic",
+    "icon": "game-icons/gamedle.webp",
+    "categories": ["Trivia", "Logic"],
+    "publisher": "Gamedle",
+    "winCheck": {
+      "query": "#classic_final_result .classic-final-bar.selected:not(.loss)",
+      "text": ""
+    },
+    "loseCheck": {
+      "query": "#classic_final_result .classic-final-bar.loss.selected",
+      "text": ""
+    },
+    "scoreButton": {
+      "query": "#shareclip",
+      "attempts": 50
+    }
+  },
+  {
+    "name": "Gamedle Characters",
+    "url": "https://www.gamedle.wtf/characters",
+    "icon": "game-icons/gamedle.webp",
+    "categories": ["Trivia", "Logic"],
+    "publisher": "Gamedle",
+    "winCheck": {
+      "query": "#classic_final_result .classic-final-bar.selected:not(.loss)",
+      "text": ""
+    },
+    "loseCheck": {
+      "query": "#classic_final_result .classic-final-bar.loss.selected",
+      "text": ""
+    },
+    "scoreButton": {
+      "query": "#shareclip",
+      "attempts": 50
+    }
   }
 ]

@@ -737,6 +737,48 @@
         "text": "SHARE",
         "attempts": 50
       }
+    },
+    {
+      "slug": "gamedle-classic",
+      "name": "Gamedle Classic",
+      "url": "https://www.gamedle.wtf/classic",
+      "icon": "game-icons/gamedle.webp",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Gamedle",
+      "description": "Guess the video game from its cover in six tries, with franchise, genre, and platform clues revealed along the way.",
+      "winCheck": {
+        "query": "#classic_final_result .classic-final-bar.selected:not(.loss)",
+        "text": ""
+      },
+      "loseCheck": {
+        "query": "#classic_final_result .classic-final-bar.loss.selected",
+        "text": ""
+      },
+      "scoreButton": {
+        "query": "#shareclip",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "gamedle-characters",
+      "name": "Gamedle Characters",
+      "url": "https://www.gamedle.wtf/characters",
+      "icon": "game-icons/gamedle.webp",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Gamedle",
+      "description": "Guess the daily video game character in four tries, with franchise and species clues revealed along the way.",
+      "winCheck": {
+        "query": "#classic_final_result .classic-final-bar.selected:not(.loss)",
+        "text": ""
+      },
+      "loseCheck": {
+        "query": "#classic_final_result .classic-final-bar.loss.selected",
+        "text": ""
+      },
+      "scoreButton": {
+        "query": "#shareclip",
+        "attempts": 50
+      }
     }
   ]
 }
