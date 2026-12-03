@@ -176,8 +176,8 @@ function normalizeStorageCheck(check) {
 }
 
 // Storage checks read values the game itself writes to localStorage or page-
-// visible cookies. `key` reads one entry; `keyPrefix` scans matching entries.
-// `entryPath` identifies independent puzzle states. `idPath` identifies a new
+// visible cookies. `key` reads one entry; `keyPrefix` and `keySuffix` scan
+// matching entries. `entryPath` identifies independent puzzle states. `idPath`
 // day within each state, while optional `idKey` reads that identity from a
 // second key in the same source. `equals` matches a fixed value, `exists`
 // detects any value appearing at `path`, and `increases` requires a fresh
@@ -218,12 +218,16 @@ function readStorageValue(check, key) {
 
 function storageKeys(check) {
   if (check.key) return [check.key];
-  if (check.keyPrefix) {
+  if (check.keyPrefix || check.keySuffix) {
     const keys =
       check.type === 'cookies'
         ? cookieEntries().map(([key]) => key)
         : Object.keys(localStorage);
-    return keys.filter((key) => key.startsWith(check.keyPrefix));
+    return keys.filter(
+      (key) =>
+        (!check.keyPrefix || key.startsWith(check.keyPrefix)) &&
+        (!check.keySuffix || key.endsWith(check.keySuffix))
+    );
   }
   return [];
 }
@@ -579,14 +583,13 @@ function arm(puzzle, key) {
       continue;
     }
     if (isStorageCheck(check)) {
+      const keyDescription =
+        check.key ?? check.keyPrefix ?? `*${check.keySuffix ?? ''}`;
       const keys = storageKeys(check);
-      log(
-        `${label}: ${check.type} ${check.key ?? check.keyPrefix} — keys present:`,
-        keys
-      );
+      log(`${label}: ${check.type} ${keyDescription} — keys present:`, keys);
       if (keys.length === 0) {
         warn(
-          `${label}: no ${check.type === 'cookies' ? 'cookies' : 'localStorage keys'} match "${check.key ?? check.keyPrefix}" YET — will keep polling in case the game writes them after load`
+          `${label}: no ${check.type === 'cookies' ? 'cookies' : 'localStorage keys'} match "${keyDescription}" YET — will keep polling in case the game writes them after load`
         );
       }
     } else {

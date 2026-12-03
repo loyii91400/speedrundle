@@ -789,12 +789,16 @@
       "publisher": "GuessThe.Game",
       "description": "Name the game from a series of screenshots in six guesses or fewer, with a new puzzle every day.",
       "winCheck": {
-        "query": ".result .win-msg",
-        "text": ""
+        "type": "storage",
+        "keySuffix": "_gamestate",
+        "path": "",
+        "equals": "win"
       },
       "loseCheck": {
-        "query": ".result .lose-msg",
-        "text": "Oh no! Better luck next time"
+        "type": "storage",
+        "keySuffix": "_gamestate",
+        "path": "",
+        "equals": "lose"
       },
       "scoreButton": {
         "query": "#share-results-btn",

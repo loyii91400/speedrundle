@@ -31,7 +31,8 @@ public directories (for example, `game-icons/wordle.png`). The website adds its
 configured base path when rendering; the extension resolves the same path from
 its package root.
 
-For `storage` and `cookies` checks, `entryPath` selects independent puzzle states (for example
+For `storage` and `cookies` checks, `key` reads one key, while `keyPrefix` and
+`keySuffix` scan matching keys. `entryPath` selects independent puzzle states (for example
 `states.*`) and `idPath` identifies a new day when one object is reused (for
 example `gameId`). When `entryPath` is present, `path`, `idPath`, and
 `counterPath` are relative to it. Use `increases` only for cumulative counters

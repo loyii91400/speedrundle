@@ -233,6 +233,24 @@ test('a newly created matching daily entry is eligible after arming', () => {
   assert.deepEqual(harness.statuses(), ['WIN']);
 });
 
+test('a suffix match detects a new per-day storage key', () => {
+  const harness = createHarness({
+    '100_gamestate': 'win',
+    '101_gamestate': 'playing',
+  });
+  arm(harness, {
+    type: 'storage',
+    keySuffix: '_gamestate',
+    path: '',
+    equals: 'win',
+  });
+  assert.deepEqual(harness.statuses(), []);
+
+  harness.set('101_gamestate', 'win');
+  harness.api.scan(null);
+  assert.deepEqual(harness.statuses(), ['WIN']);
+});
+
 test('a presence check detects a newly completed daily entry', () => {
   const key = 'minigolfle-game-results';
   const harness = createHarness({
