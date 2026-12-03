@@ -779,6 +779,28 @@
         "query": "#shareclip",
         "attempts": 50
       }
+    },
+    {
+      "slug": "guessthe-game",
+      "name": "GuessThe.Game",
+      "url": "https://guessthe.game/",
+      "icon": "game-icons/guessthe-game.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "GuessThe.Game",
+      "description": "Name the game from a series of screenshots in six guesses or fewer, with a new puzzle every day.",
+      "winCheck": {
+        "query": ".result .win-msg",
+        "text": ""
+      },
+      "loseCheck": {
+        "query": ".result .lose-msg",
+        "text": "Oh no! Better luck next time"
+      },
+      "scoreButton": {
+        "query": "#share-results-btn",
+        "text": "Share Results",
+        "attempts": 50
+      }
     }
   ]
 }
