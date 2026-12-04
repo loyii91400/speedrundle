@@ -1,6 +1,5 @@
 <script>
   import { base } from '$app/paths';
-  import { version } from '$app/environment';
   import '../app.css';
   import { REPO_URL } from '$lib/games.js';
 
@@ -49,7 +48,7 @@
     >
       <div class="text-center sm:text-left">
         <p>Daily Games Speedrun — speedrun your daily puzzles.</p>
-        <p class="mt-1 text-xs text-zinc-600">v{version}</p>
+        <p class="mt-1 text-xs text-zinc-600">v{__EXTENSION_VERSION__}</p>
         <p class="mt-1 text-xs">
           Found a bug or have an issue?
           <a
