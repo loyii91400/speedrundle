@@ -247,24 +247,6 @@
     }
   },
   {
-    "name": "Patch Guesser",
-    "url": "https://patchguesser.site/",
-    "icon": "game-icons/patch-guesser.png",
-    "categories": ["Music", "Logic"],
-    "publisher": "Patch Guesser",
-    "winCheck": {
-      "query": "#pg-banner-title",
-      "text": "Patch Rebuilt"
-    },
-    "loseCheck": {
-      "query": "#pg-banner-title",
-      "text": "Target Patch Revealed"
-    },
-    "scoreButton": {
-      "query": "#pg-share"
-    }
-  },
-  {
     "name": "Xordle",
     "url": "https://xordle.org/",
     "icon": "game-icons/xordle.png",

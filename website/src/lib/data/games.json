@@ -271,26 +271,6 @@
       }
     },
     {
-      "slug": "patch-guesser",
-      "name": "Patch Guesser",
-      "url": "https://patchguesser.site/",
-      "icon": "game-icons/patch-guesser.png",
-      "categories": ["Music", "Logic"],
-      "publisher": "Patch Guesser",
-      "description": "Recreate a hidden synthesizer patch by ear in six tries, using color-coded feedback to dial in each setting.",
-      "winCheck": {
-        "query": "#pg-banner-title",
-        "text": "Patch Rebuilt"
-      },
-      "loseCheck": {
-        "query": "#pg-banner-title",
-        "text": "Target Patch Revealed"
-      },
-      "scoreButton": {
-        "query": "#pg-share"
-      }
-    },
-    {
       "slug": "xordle",
       "name": "Xordle",
       "url": "https://xordle.org/",
