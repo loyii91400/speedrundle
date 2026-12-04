@@ -1,27 +1,35 @@
 /**
  * A DOM-based check watches for an element (optionally with matching text);
- * a storage check reads values the game writes to localStorage. For storage
- * checks, "key" reads one entry, "keyPrefix" scans all entries starting with
- * it. "entryPath" selects independent puzzle states (e.g. "states.*"), and
- * "idPath" identifies a new day when a single storage object is reused.
+ * a storage check reads values the game writes to localStorage or cookies.
+ * Those values may be JSON or plain strings. For storage checks, "key" reads
+ * one entry, "keyPrefix" scans all entries starting with it. "entryPath"
+ * selects independent puzzle states (e.g. "states.*"), and "idPath" identifies
+ * a new day when a single storage object is reused.
  * "path", "idPath", and "counterPath" are relative to entryPath when present.
  * "equals" matches a fixed value; "increases" requires a numeric counter to
  * rise above its value at arm time. "counterPath" selects a separate freshness
  * counter for cumulative result checks.
  *
- * @typedef {{ mutationType?: string, query: string, text?: string | string[] } | { type: 'storage', key?: string, keyPrefix?: string, entryPath?: string, idPath?: string, path: string, equals?: any, counterPath?: string, increases?: boolean }} PuzzleCheck
+ * @typedef {{ mutationType?: string, query: string, text?: string | string[] } | { type: 'storage' | 'cookies', key?: string, keyPrefix?: string, keySuffix?: string, entryPath?: string, idKey?: string, idPath?: string, path?: string, equals?: any, exists?: boolean, counterPath?: string, increases?: boolean }} PuzzleCheck
+ *
+ * @typedef {object} ScoreButton
+ * @property {string} query
+ * @property {string | string[]} [text]
+ * @property {{ query: string, text?: string | string[] }} [openButton]
+ * @property {number} [attempts]
  *
  * @typedef {object} Puzzle
  * @property {string} name
  * @property {string} url
+ * @property {string} [frameUrl]
  * @property {string} icon
  * @property {string[]} [categories] - e.g. Words, Logic, Math (from links.json)
  * @property {string} [publisher]
  * @property {boolean} active
  * @property {number} index
- * @property {PuzzleCheck} winCheck
+ * @property {PuzzleCheck | null} winCheck
  * @property {PuzzleCheck | null} loseCheck - null to only detect wins
- * @property {{ query: string, text?: string | string[] } | null} [scoreButton] - Share control clicked after completion to capture the copied result
+ * @property {ScoreButton | null} [scoreButton] - Share control clicked after completion to capture the copied result
  */
 
 import { storageGet, storageSet } from './storage.js';

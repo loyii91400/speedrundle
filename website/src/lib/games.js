@@ -7,10 +7,13 @@ import catalogue from '$lib/data/games.json';
  * @property {string} [type]
  * @property {string} [key]
  * @property {string} [keyPrefix]
+ * @property {string} [keySuffix]
  * @property {string} [entryPath] - Independent puzzle states, e.g. `states.*`
+ * @property {string} [idKey] - Separate key holding the daily identity
  * @property {string} [idPath] - Daily identity within an entry, e.g. `gameId`
  * @property {string} [path] - Result path, relative to entryPath when present
  * @property {*} [equals]
+ * @property {boolean} [exists]
  * @property {string} [counterPath]
  * @property {boolean} [increases]
  * @property {string} [query]
@@ -18,17 +21,26 @@ import catalogue from '$lib/data/games.json';
  */
 
 /**
+ * @typedef {Object} ScoreButton
+ * @property {string} query
+ * @property {string | string[]} [text]
+ * @property {{ query: string, text?: string | string[] }} [openButton]
+ * @property {number} [attempts]
+ */
+
+/**
  * @typedef {Object} Game
  * @property {string} slug
  * @property {string} name
  * @property {string} url
+ * @property {string} [frameUrl]
  * @property {string} icon
  * @property {string[]} categories
  * @property {string} publisher
  * @property {string} description
  * @property {WinCheck | null} winCheck
  * @property {WinCheck | null} loseCheck
- * @property {{ query: string, text?: string | string[] } | null} [scoreButton] - Share control clicked after completion to capture its result text
+ * @property {ScoreButton | null} [scoreButton] - Share control clicked after completion to capture its result text
  */
 
 /** GitHub repository for the extension. */
@@ -132,6 +144,9 @@ export function categoryStyle(category) {
  * @returns {string[]}
  */
 export function contentScriptMatches() {
-  const origins = games.map((game) => `${new URL(game.url).origin}/*`);
+  const origins = games.flatMap((game) => [
+    `${new URL(game.url).origin}/*`,
+    ...(game.frameUrl ? [`${new URL(game.frameUrl).origin}/*`] : [])
+  ]);
   return [...new Set(origins)];
 }

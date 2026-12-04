@@ -13,6 +13,8 @@ function createHarness() {
   const windowListeners = {};
   const results = [];
   const writes = [];
+  const shares = [];
+  const alerts = [];
   const commands = [];
   let failWrites = false;
   const shareControl = {
@@ -26,6 +28,12 @@ function createHarness() {
       writes.push(text);
       if (failWrites) throw new Error('NotAllowedError');
       return 'written';
+    },
+  };
+  const navigator = {
+    clipboard,
+    async share(data) {
+      shares.push(data);
     },
   };
   const document = {
@@ -47,14 +55,18 @@ function createHarness() {
         results.push(event);
       windowListeners[event.type]?.(event);
     },
+    alert(message) {
+      alerts.push(message);
+    },
     getSelection: () => ({ toString: () => '' }),
   };
   const context = vm.createContext({
     console: { warn() {} },
     Date,
+    DOMException,
     Proxy,
     Reflect,
-    navigator: { clipboard },
+    navigator,
     CustomEvent: class {
       constructor(type, options) {
         this.type = type;
@@ -69,8 +81,12 @@ function createHarness() {
 
   return {
     clipboard,
+    navigator,
+    window,
     results,
     writes,
+    shares,
+    alerts,
     commands,
     clickShare() {
       documentListeners.click({
@@ -147,4 +163,29 @@ test('automatic capture reads execCommand selections before copying', () => {
   assert.deepEqual(harness.commands, ['copy']);
   assert.equal(harness.results.length, 1);
   assert.equal(harness.results[0].detail, resultText);
+});
+
+test('automatic capture suppresses native share sheets and alerts while manual Share allows them', async () => {
+  const harness = createHarness();
+  const autoText = 'Quordle 1,234\n3️⃣4️⃣';
+  harness.armAutomaticCapture();
+
+  await assert.rejects(harness.navigator.share({ text: autoText }), {
+    name: 'NotAllowedError',
+  });
+  harness.window.alert('Copied!');
+
+  assert.equal(harness.results.length, 1);
+  assert.equal(harness.results[0].detail, autoText);
+  assert.deepEqual(harness.shares, []);
+  assert.deepEqual(harness.alerts, []);
+
+  const manualText = 'Quordle 1,234\n5️⃣6️⃣';
+  harness.clickShare();
+  await harness.navigator.share({ text: manualText });
+  harness.window.alert('Copied!');
+
+  assert.equal(harness.shares.length, 1);
+  assert.equal(harness.shares[0].text, manualText);
+  assert.deepEqual(harness.alerts, ['Copied!']);
 });

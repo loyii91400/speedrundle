@@ -50,7 +50,22 @@
         "https://pokedoku.com/*",
         "https://minigolfle.com/*",
         "https://www.gamedle.wtf/*",
-        "https://guessthe.game/*"
+        "https://guessthe.game/*",
+        "https://framed.wtf/*",
+        "https://metazooa.com/*",
+        "https://flora.metazooa.com/*",
+        "https://www.flagle.io/*",
+        "https://guesstheaudio.com/*",
+        "https://www.lyricle.app/*",
+        "https://www.vulture.com/*",
+        "https://www.cinenerdle.app/*",
+        "https://dailytens.com/*",
+        "https://movietomovie.com/*",
+        "https://guessthemovie.name/*",
+        "https://www.merriam-webster.com/*",
+        "https://sedecordle.com/*",
+        "https://duotrigordle.com/*",
+        "https://vocalstim.app/*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_idle"
@@ -88,11 +103,45 @@
         "https://pokedoku.com/*",
         "https://minigolfle.com/*",
         "https://www.gamedle.wtf/*",
-        "https://guessthe.game/*"
+        "https://guessthe.game/*",
+        "https://framed.wtf/*",
+        "https://metazooa.com/*",
+        "https://flora.metazooa.com/*",
+        "https://www.flagle.io/*",
+        "https://guesstheaudio.com/*",
+        "https://www.lyricle.app/*",
+        "https://www.vulture.com/*",
+        "https://www.cinenerdle.app/*",
+        "https://dailytens.com/*",
+        "https://movietomovie.com/*",
+        "https://guessthemovie.name/*",
+        "https://www.merriam-webster.com/*",
+        "https://sedecordle.com/*",
+        "https://duotrigordle.com/*",
+        "https://vocalstim.app/*"
       ],
       "js": ["clipboard-listener.js"],
       "run_at": "document_start",
       "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://app-bay-delta.vercel.app/*",
+        "https://dordle.online/*"
+      ],
+      "js": ["content-script.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://app-bay-delta.vercel.app/*",
+        "https://dordle.online/*"
+      ],
+      "js": ["clipboard-listener.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
     }
   ],
   "background": {

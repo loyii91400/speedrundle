@@ -94,26 +94,62 @@ function sendPuzzleScore(resultText) {
   }
 }
 
+function normalizePuzzlePath(pathname) {
+  return pathname.replace(/\/index\.html?$/i, '').replace(/\/+$/, '') || '/';
+}
+
+function isSubframe() {
+  try {
+    return (
+      typeof window !== 'undefined' && 'top' in window && window !== window.top
+    );
+  } catch {
+    return true;
+  }
+}
+
 // Same origin, and the page path is the puzzle path (or below it). Trailing
 // "index.html" / "/" are ignored so /games/wordle and /games/wordle/index.html
-// both match.
-function urlMatchesPuzzle(puzzleUrl) {
+// both match. A root-path puzzle ("/") yields to any more specific puzzle path
+// configured on the same origin (such as vocalstim.app vs vocalstim.app/rip/).
+function urlMatchesPuzzle(puzzleUrl, allPuzzles = []) {
   try {
     const expected = new URL(puzzleUrl);
-    const normalize = (path) =>
-      path.replace(/\/index\.html?$/i, '').replace(/\/+$/, '') || '/';
-    const expectedPath = normalize(expected.pathname);
-    const actualPath = normalize(location.pathname);
+    if (location.origin !== expected.origin) return false;
+    const expectedPath = normalizePuzzlePath(expected.pathname);
+    const actualPath = normalizePuzzlePath(location.pathname);
+    if (expectedPath === '/') {
+      const claimedBySubpath = allPuzzles.some((other) => {
+        const otherTarget = other?.frameUrl || other?.url;
+        if (!otherTarget || otherTarget === puzzleUrl) return false;
+        try {
+          const otherUrl = new URL(otherTarget);
+          if (otherUrl.origin !== expected.origin) return false;
+          const otherPath = normalizePuzzlePath(otherUrl.pathname);
+          return (
+            otherPath !== '/' &&
+            (actualPath === otherPath || actualPath.startsWith(otherPath + '/'))
+          );
+        } catch {
+          return false;
+        }
+      });
+      return !claimedBySubpath;
+    }
     return (
-      location.origin === expected.origin &&
-      (expectedPath === '/' ||
-        actualPath === expectedPath ||
-        actualPath.startsWith(expectedPath + '/'))
+      actualPath === expectedPath || actualPath.startsWith(expectedPath + '/')
     );
   } catch (e) {
     warn(`could not parse puzzle URL "${puzzleUrl}":`, e);
     return false;
   }
+}
+
+function pageMatchesPuzzle(puzzle, allPuzzles = []) {
+  if (puzzle?.frameUrl) {
+    return isSubframe() && urlMatchesPuzzle(puzzle.frameUrl, allPuzzles);
+  }
+  return !isSubframe() && urlMatchesPuzzle(puzzle?.url, allPuzzles);
 }
 
 // Walk a dotted path through parsed JSON. A "*" segment descends into every
@@ -178,8 +214,9 @@ function normalizeStorageCheck(check) {
 // Storage checks read values the game itself writes to localStorage or page-
 // visible cookies. `key` reads one entry; `keyPrefix` and `keySuffix` scan
 // matching entries. `entryPath` identifies independent puzzle states. `idPath`
-// day within each state, while optional `idKey` reads that identity from a
-// second key in the same source. `equals` matches a fixed value, `exists`
+// identifies the day within each state, while optional `idKey` reads that
+// identity from a second key in the same source. Values may be JSON or plain
+// strings; both are matched as-is. `equals` matches a fixed value, `exists`
 // detects any value appearing at `path`, and `increases` requires a fresh
 // numeric counter.
 function cookieEntries() {
@@ -208,11 +245,10 @@ function readStorageValue(check, key) {
   if (raw === null) return { found: false };
   try {
     return { found: true, value: JSON.parse(raw) };
-  } catch (error) {
-    // Cookie checks also support plain string values; localStorage retains its
-    // original JSON-only behavior so malformed game state remains diagnosable.
-    if (check.type === 'cookies') return { found: true, value: raw };
-    return { found: true, error: String(error) };
+  } catch {
+    // Games write both JSON and plain strings (e.g. "win" straight into
+    // localStorage), so an unparseable value is still the value itself.
+    return { found: true, value: raw };
   }
 }
 
@@ -237,12 +273,11 @@ function storageKeys(check) {
 function collectStorageEntries(check) {
   const out = [];
   const idEntry = check.idKey ? readStorageValue(check, check.idKey) : null;
-  const ids =
-    idEntry?.found && !idEntry.error
-      ? readPath(idEntry.value, pathSegments(check.idPath)).filter(
-          (value) => value !== undefined
-        )
-      : [];
+  const ids = idEntry?.found
+    ? readPath(idEntry.value, pathSegments(check.idPath)).filter(
+        (value) => value !== undefined
+      )
+    : [];
   const keyIdentity = check.idKey
     ? ids.length
       ? JSON.stringify(ids)
@@ -252,17 +287,6 @@ function collectStorageEntries(check) {
   for (const key of storageKeys(check)) {
     const stored = readStorageValue(check, key);
     if (!stored.found) continue;
-    if (stored.error) {
-      out.push({
-        key,
-        entryPath: '',
-        slot: JSON.stringify([key, []]),
-        identity: null,
-        values: [],
-        error: stored.error,
-      });
-      continue;
-    }
 
     const entries = check.entryPath
       ? readEntryPath(stored.value, pathSegments(check.entryPath))
@@ -308,7 +332,6 @@ function storageReport(check) {
   }
   return found
     .map((f) => {
-      if (f.error) return `${f.key} → parse error: ${f.error}`;
       const values = f.values.length
         ? f.values.map(formatValue).join(', ')
         : 'path matched nothing';
@@ -412,6 +435,14 @@ function captureScore(check, attemptsRemaining = check?.attempts ?? 20) {
     button.click();
     log('Clicked the configured Share button to capture the game result');
     return;
+  }
+  if (check.openButton) {
+    const opener = findScoreButton(check.openButton);
+    if (opener) {
+      opener.click();
+      log('Clicked the Share menu opener to reveal the Share button');
+      check = { ...check, openButton: null };
+    }
   }
   if (attemptsRemaining > 0) {
     setTimeout(() => captureScore(check, attemptsRemaining - 1), 100);
@@ -655,9 +686,14 @@ async function update() {
       disarm();
       return;
     }
-    const pagePuzzle = savedPuzzles.find((puzzle) =>
-      urlMatchesPuzzle(puzzle.url)
-    );
+    const targetUrl = (item) => item.frameUrl || item.url;
+    const pagePuzzle = savedPuzzles
+      .filter((item) => pageMatchesPuzzle(item, savedPuzzles))
+      .sort(
+        (a, b) =>
+          normalizePuzzlePath(new URL(targetUrl(b)).pathname).length -
+          normalizePuzzlePath(new URL(targetUrl(a)).pathname).length
+      )[0];
     if (pagePuzzle && scorePuzzle?.url !== pagePuzzle.url) {
       scorePuzzle = {
         name: pagePuzzle.name,
@@ -678,11 +714,11 @@ async function update() {
       disarm();
       return;
     }
-    const urlMatch = urlMatchesPuzzle(puzzle.url);
+    const urlMatch = pageMatchesPuzzle(puzzle, savedPuzzles);
     log(
-      `Current puzzle is "${puzzle.name}" (${puzzle.url}) — URL ${urlMatch ? 'MATCHES' : 'does NOT match'} this page`
+      `Current puzzle is "${puzzle.name}" (${targetUrl(puzzle)}) — URL ${urlMatch ? 'MATCHES' : 'does NOT match'} this page`
     );
-    const key = `${result.currentPuzzle}:${result.currentRunId ?? 'no-run'}:${puzzle.url}:${JSON.stringify([puzzle.winCheck, puzzle.loseCheck, puzzle.scoreButton])}`;
+    const key = `${result.currentPuzzle}:${result.currentRunId ?? 'no-run'}:${puzzle.url}:${puzzle.frameUrl ?? ''}:${JSON.stringify([puzzle.winCheck, puzzle.loseCheck, puzzle.scoreButton])}`;
     if (urlMatch) {
       scorePuzzle = {
         name: puzzle.name,
@@ -694,7 +730,12 @@ async function update() {
       if (puzzleState?.key !== key) arm(puzzle, key);
     } else if (
       puzzleState?.key === key &&
-      location.origin === new URL(puzzle.url).origin
+      location.origin === new URL(targetUrl(puzzle)).origin &&
+      Boolean(puzzle.frameUrl) === isSubframe() &&
+      !savedPuzzles.some(
+        (other) =>
+          other.url !== puzzle.url && pageMatchesPuzzle(other, savedPuzzles)
+      )
     ) {
       // Bandle's answer search is a separate /search route in the same SPA.
       // Keep the original baselines and readiness so a result written there

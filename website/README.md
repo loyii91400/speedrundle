@@ -23,7 +23,7 @@ The game catalogue lives in `src/lib/data/games.json` and is the **single source
 for both this site and the extension. Each entry has:
 
 - Site fields: `slug`, `categories`, `publisher`, `description`
-- Extension contract fields: `name`, `url`, `icon`, `winCheck`, `loseCheck`
+- Extension contract fields: `name`, `url`, `icon`, `winCheck`, `loseCheck`, `scoreButton`, plus optional `frameUrl` when gameplay runs inside an embedded iframe
 
 Store each game's artwork in both `static/game-icons/` and
 `../extension/public/game-icons/`, and set `icon` to its path relative to those

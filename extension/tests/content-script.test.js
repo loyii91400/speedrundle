@@ -8,7 +8,7 @@ const source = readFileSync(
   'utf8'
 );
 
-function createHarness(initialStorage = {}, initialCookies = {}) {
+function createHarness(initialStorage = {}, initialCookies = {}, options = {}) {
   const localStorage = {
     getItem(key) {
       return Object.hasOwn(this, key) ? this[key] : null;
@@ -33,6 +33,11 @@ function createHarness(initialStorage = {}, initialCookies = {}) {
   for (const [key, value] of Object.entries(initialCookies)) {
     setCookie(key, value);
   }
+  const location = {
+    href: options.href ?? 'https://www.nytimes.com/games/wordle/index.html',
+    origin: options.origin ?? 'https://www.nytimes.com',
+    pathname: options.pathname ?? '/games/wordle/index.html',
+  };
   const window = {
     addEventListener(type, listener) {
       windowListeners[type] = listener;
@@ -42,16 +47,14 @@ function createHarness(initialStorage = {}, initialCookies = {}) {
       windowListeners[event.type]?.(event);
     },
   };
+  window.top = options.isSubframe ? {} : window;
   const context = vm.createContext({
     console: { log() {}, warn() {}, error() {} },
     localStorage,
-    location: {
-      href: 'https://www.nytimes.com/games/wordle/index.html',
-      origin: 'https://www.nytimes.com',
-      pathname: '/games/wordle/index.html',
-    },
+    location,
     document,
     window,
+    URL,
     CustomEvent: class {
       constructor(type, options = {}) {
         this.type = type;
@@ -71,7 +74,9 @@ function createHarness(initialStorage = {}, initialCookies = {}) {
       },
       storage: {
         // Keep the automatic initial update pending; tests arm explicitly.
-        local: { get: () => new Promise(() => {}) },
+        local: {
+          get: options.storageGet ?? (() => new Promise(() => {})),
+        },
         onChanged: { addListener() {} },
       },
     },
@@ -84,7 +89,7 @@ function createHarness(initialStorage = {}, initialCookies = {}) {
     clearTimeout() {},
   });
   vm.runInContext(
-    `${source}\nglobalThis.__test = { arm, scan, collectStorageEntries, normalizeStorageCheck, sendPuzzleScore, findScoreButton, setScorePuzzle: (value) => { scorePuzzle = value; } };`,
+    `${source}\nglobalThis.__test = { arm, scan, update, pageMatchesPuzzle, urlMatchesPuzzle, collectStorageEntries, normalizeStorageCheck, sendPuzzleScore, findScoreButton, getPuzzleState: () => puzzleState, setScorePuzzle: (value) => { scorePuzzle = value; } };`,
     context
   );
 
@@ -101,6 +106,9 @@ function createHarness(initialStorage = {}, initialCookies = {}) {
     },
     set(key, value) {
       localStorage[key] = JSON.stringify(value);
+    },
+    setRaw(key, value) {
+      localStorage[key] = value;
     },
     setCookie,
     statuses() {
@@ -247,6 +255,54 @@ test('a suffix match detects a new per-day storage key', () => {
   assert.deepEqual(harness.statuses(), []);
 
   harness.set('101_gamestate', 'win');
+  harness.api.scan(null);
+  assert.deepEqual(harness.statuses(), ['WIN']);
+});
+
+test('storage values written as plain strings still match', () => {
+  for (const [state, expected] of [
+    ['win', 'WIN'],
+    ['lose', 'LOSE'],
+  ]) {
+    const harness = createHarness();
+    harness.setRaw('1234_gamestate', 'playing');
+    const check = (equals) => ({
+      type: 'storage',
+      keySuffix: '_gamestate',
+      path: '',
+      equals,
+    });
+    arm(harness, check('win'), check('lose'));
+    assert.deepEqual(harness.statuses(), []);
+
+    harness.setRaw('1234_gamestate', state);
+    harness.api.scan(null);
+    assert.deepEqual(harness.statuses(), [expected]);
+  }
+});
+
+test('a prefix and suffix match ignores sibling keys sharing the prefix', () => {
+  const prefix = 'gameplay_Advanced 4 digit_916';
+  const harness = createHarness({
+    [`${prefix}_current_col`]: 0,
+    [`${prefix}_status`]: 0,
+  });
+  const check = (equals) => ({
+    type: 'storage',
+    keyPrefix: 'gameplay_Advanced 4 digit_',
+    keySuffix: '_status',
+    path: '',
+    equals,
+  });
+  arm(harness, check(1), check(-1));
+  assert.deepEqual(harness.statuses(), []);
+
+  // Entering the first digit moves the sibling cursor key to 1, not the status.
+  harness.set(`${prefix}_current_col`, 1);
+  harness.api.scan(null);
+  assert.deepEqual(harness.statuses(), []);
+
+  harness.set(`${prefix}_status`, 1);
   harness.api.scan(null);
   assert.deepEqual(harness.statuses(), ['WIN']);
 });
@@ -556,4 +612,174 @@ test('Share text is ignored when the page has no configured game', () => {
   const harness = createHarness();
   assert.equal(harness.api.sendPuzzleScore('Unrelated clipboard text'), false);
   assert.deepEqual(harness.messages, []);
+});
+
+test('openButton reveals and clicks a nested Copy control', () => {
+  const harness = createHarness();
+  let menuOpen = false;
+  let copyClicks = 0;
+  const openButton = {
+    innerText: 'Share with friends',
+    textContent: 'Share with friends',
+    checkVisibility: () => true,
+    getAttribute: () => null,
+    click() {
+      menuOpen = true;
+    },
+  };
+  const copyButton = {
+    innerText: 'Copy result',
+    textContent: 'Copy result',
+    checkVisibility: () => menuOpen,
+    getAttribute: () => null,
+    click() {
+      copyClicks++;
+    },
+  };
+  harness.document.querySelectorAll = (query) =>
+    query === 'button' ? [openButton, copyButton] : [];
+  harness.api.arm(
+    {
+      name: 'Flagle',
+      url: 'https://www.nytimes.com/games/wordle/index.html',
+      winCheck: wordleWin,
+      loseCheck: null,
+      scoreButton: {
+        query: 'button',
+        text: 'Copy result',
+        openButton: { query: 'button', text: 'Share with friends' },
+        attempts: 3,
+      },
+    },
+    'test'
+  );
+  harness.set(wordleKey, {
+    states: { today: { data: { status: 'WIN' } } },
+  });
+
+  harness.api.scan(null);
+  assert.equal(menuOpen, true);
+  assert.equal(copyClicks, 0);
+  assert.equal(harness.pendingTimeouts(), 1);
+
+  harness.runNextTimeout();
+  assert.equal(copyClicks, 1);
+});
+
+test('frameUrl games arm only inside their matching subframe', () => {
+  const dordle = {
+    name: 'Dordle',
+    url: 'https://dordle.online/',
+    frameUrl: 'https://dordle.online/game/dordle/index.html',
+  };
+  const topHarness = createHarness(
+    {},
+    {},
+    {
+      href: 'https://dordle.online/',
+      origin: 'https://dordle.online',
+      pathname: '/',
+      isSubframe: false,
+    }
+  );
+  assert.equal(topHarness.api.pageMatchesPuzzle(dordle, [dordle]), false);
+
+  const frameHarness = createHarness(
+    {},
+    {},
+    {
+      href: 'https://dordle.online/game/dordle/index.html',
+      origin: 'https://dordle.online',
+      pathname: '/game/dordle/index.html',
+      isSubframe: true,
+    }
+  );
+  assert.equal(frameHarness.api.pageMatchesPuzzle(dordle, [dordle]), true);
+});
+
+test('a root-path puzzle yields to a more specific subpath puzzle on the same origin', () => {
+  const puzzles = [
+    { name: 'vocalstim', url: 'https://vocalstim.app/' },
+    { name: 'Letter Rip', url: 'https://vocalstim.app/rip/' },
+  ];
+  const ripHarness = createHarness(
+    {},
+    {},
+    {
+      href: 'https://vocalstim.app/rip/',
+      origin: 'https://vocalstim.app',
+      pathname: '/rip/',
+    }
+  );
+  assert.equal(ripHarness.api.pageMatchesPuzzle(puzzles[0], puzzles), false);
+  assert.equal(ripHarness.api.pageMatchesPuzzle(puzzles[1], puzzles), true);
+
+  const rootHarness = createHarness(
+    {},
+    {},
+    {
+      href: 'https://vocalstim.app/',
+      origin: 'https://vocalstim.app',
+      pathname: '/',
+    }
+  );
+  assert.equal(rootHarness.api.pageMatchesPuzzle(puzzles[0], puzzles), true);
+  assert.equal(rootHarness.api.pageMatchesPuzzle(puzzles[1], puzzles), false);
+});
+
+test('Duotrigordle history distinguishes a numeric win from a null loss', () => {
+  const winCheck = {
+    type: 'storage',
+    key: 'duotrigordle-stats',
+    entryPath: 'history.*',
+    path: 'guesses',
+    increases: true,
+  };
+  const loseCheck = {
+    type: 'storage',
+    key: 'duotrigordle-stats',
+    entryPath: 'history.*',
+    path: 'guesses',
+    equals: null,
+  };
+
+  const winHarness = createHarness({
+    'duotrigordle-stats': {
+      history: [
+        { id: 100, guesses: 35 },
+        { id: 101, guesses: null },
+      ],
+    },
+  });
+  arm(winHarness, winCheck, loseCheck);
+  assert.deepEqual(winHarness.statuses(), []);
+
+  winHarness.set('duotrigordle-stats', {
+    history: [
+      { id: 100, guesses: 35 },
+      { id: 101, guesses: null },
+      { id: 102, guesses: 36 },
+    ],
+  });
+  winHarness.api.scan(null);
+  assert.deepEqual(winHarness.statuses(), ['WIN']);
+
+  const loseHarness = createHarness({
+    'duotrigordle-stats': {
+      history: [
+        { id: 100, guesses: 35 },
+        { id: 101, guesses: null },
+      ],
+    },
+  });
+  arm(loseHarness, winCheck, loseCheck);
+  loseHarness.set('duotrigordle-stats', {
+    history: [
+      { id: 100, guesses: 35 },
+      { id: 101, guesses: null },
+      { id: 102, guesses: null },
+    ],
+  });
+  loseHarness.api.scan(null);
+  assert.deepEqual(loseHarness.statuses(), ['LOSE']);
 });

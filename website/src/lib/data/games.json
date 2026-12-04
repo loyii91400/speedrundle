@@ -480,12 +480,14 @@
       "winCheck": {
         "type": "storage",
         "keyPrefix": "gameplay_Advanced 4 digit_",
+        "keySuffix": "_status",
         "path": "",
         "equals": 1
       },
       "loseCheck": {
         "type": "storage",
         "keyPrefix": "gameplay_Advanced 4 digit_",
+        "keySuffix": "_status",
         "path": "",
         "equals": -1
       },
@@ -550,7 +552,10 @@
         "query": ".daily-puzzle-success-modal-component",
         "text": ""
       },
-      "loseCheck": null,
+      "loseCheck": {
+        "query": ".daily-puzzle-hearts-component:not(:has(.daily-puzzle-hearts-filled))",
+        "text": ""
+      },
       "scoreButton": {
         "query": ".daily-puzzle-success-modal-share-button"
       }
@@ -818,6 +823,430 @@
       "scoreButton": {
         "query": "#share-results-btn",
         "text": "Share Results",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "framed",
+      "name": "Framed",
+      "url": "https://framed.wtf/",
+      "icon": "game-icons/framed.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Framed",
+      "description": "Guess the movie from six freeze-frames, revealing a new shot after each wrong or skipped attempt.",
+      "winCheck": {
+        "type": "storage",
+        "key": "stats",
+        "path": "gamesWon",
+        "increases": true
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "stats",
+        "path": "fail",
+        "increases": true
+      },
+      "scoreButton": {
+        "query": "button",
+        "text": "SHARE",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "metazooa",
+      "name": "Metazooa",
+      "url": "https://metazooa.com/play/daily",
+      "icon": "game-icons/metazooa.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Trainwreck Labs",
+      "description": "Deduce the daily mystery animal in twenty guesses by climbing the taxonomic tree of life.",
+      "winCheck": {
+        "query": "[data-testid='message']",
+        "text": "You win!"
+      },
+      "loseCheck": {
+        "query": "[data-testid='message']",
+        "text": "No more guesses."
+      },
+      "scoreButton": {
+        "query": "[data-testid='share-score']",
+        "attempts": 60
+      }
+    },
+    {
+      "slug": "metaflora",
+      "name": "Metaflora",
+      "url": "https://flora.metazooa.com/play/daily",
+      "icon": "game-icons/metaflora.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Trainwreck Labs",
+      "description": "Identify the daily mystery plant in twenty guesses using shared botanical families, orders, and clades.",
+      "winCheck": {
+        "query": "[data-testid='message']",
+        "text": "You win!"
+      },
+      "loseCheck": {
+        "query": "[data-testid='message']",
+        "text": "No more guesses."
+      },
+      "scoreButton": {
+        "query": "[data-testid='share-score']",
+        "attempts": 60
+      }
+    },
+    {
+      "slug": "flagle",
+      "name": "Flagle",
+      "url": "https://www.flagle.io/",
+      "icon": "game-icons/flagle.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Teuteuf Games",
+      "description": "Name the country or territory behind a hidden flag in six tries, revealing one tile and distance clue per guess.",
+      "winCheck": {
+        "type": "storage",
+        "key": "guesses",
+        "entryPath": "*.*",
+        "path": "distance",
+        "equals": 0
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "guesses",
+        "entryPath": "*",
+        "path": "5.distance",
+        "increases": true
+      },
+      "scoreButton": {
+        "query": "button",
+        "text": "Copy result",
+        "openButton": {
+          "query": "button",
+          "text": "Share with friends"
+        },
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "guessthe-audio",
+      "name": "GuessTheAudio",
+      "url": "https://guesstheaudio.com/",
+      "icon": "game-icons/guessthe-audio.png",
+      "categories": ["Music", "Trivia"],
+      "publisher": "GuessThe.Game",
+      "description": "Identify the daily song or sound clip in six tries, unlocking longer audio snippets and clues with each guess.",
+      "winCheck": {
+        "type": "storage",
+        "keySuffix": "_gamestate",
+        "path": "",
+        "equals": "win"
+      },
+      "loseCheck": {
+        "type": "storage",
+        "keySuffix": "_gamestate",
+        "path": "",
+        "equals": "lose"
+      },
+      "scoreButton": {
+        "query": "#share-results-btn",
+        "text": "Share Results",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "lyricle",
+      "name": "Lyricle",
+      "url": "https://www.lyricle.app/",
+      "icon": "game-icons/lyricle.ico",
+      "categories": ["Music", "Trivia"],
+      "publisher": "Lyricle",
+      "description": "Guess the daily song from its lyrics in six tries, revealing another line after every attempt.",
+      "winCheck": {
+        "type": "storage",
+        "key": "gameStats",
+        "path": "currentStreak",
+        "increases": true
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "gameStats",
+        "path": "gamesFailed",
+        "increases": true
+      },
+      "scoreButton": {
+        "query": "button",
+        "text": "Share",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "cinematrix",
+      "name": "Cinematrix",
+      "url": "https://www.vulture.com/article/daily-movie-grid-trivia-game-cinematrix.html",
+      "frameUrl": "https://app-bay-delta.vercel.app/vulture",
+      "icon": "game-icons/cinematrix.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Vulture",
+      "description": "Fill a 3×3 movie trivia grid in nine guesses, picking rarer films that match both clues to boost your rarity score.",
+      "winCheck": {
+        "query": ".ReactModal__Content:has(a[href^='https://twitter.com/intent/tweet']) p",
+        "text": "Game over!"
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": ".ReactModal__Content button",
+        "text": "Copy",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "cinenerdle",
+      "name": "CineNerdle",
+      "url": "https://www.cinenerdle.app/",
+      "icon": "game-icons/cinenerdle.svg",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "CineNerdle",
+      "description": "Swap tiles and solve daily movie puzzles across Original, Reversal, Logical, Critical, and Assemble modes.",
+      "winCheck": {
+        "query": "button[style*='--cine']:not([style*='--cineRed'])",
+        "text": "Share Results"
+      },
+      "loseCheck": {
+        "query": "button[style*='--cineRed']",
+        "text": "Share Results"
+      },
+      "scoreButton": {
+        "query": "button",
+        "text": "Share Results",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "daily-tens",
+      "name": "Daily Tens",
+      "url": "https://dailytens.com/",
+      "icon": "game-icons/daily-tens.png",
+      "categories": ["Trivia"],
+      "publisher": "Daily Tens",
+      "description": "Name all ten answers on a daily top-ten trivia list before running out of five hearts.",
+      "winCheck": {
+        "type": "storage",
+        "key": "score_today",
+        "idKey": "questionData",
+        "idPath": "question_id",
+        "path": "",
+        "exists": true
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": ".share-block button.btn-primary",
+        "text": "Share",
+        "openButton": {
+          "query": "#statsButton",
+          "text": "SEE RESULTS!"
+        },
+        "attempts": 80
+      }
+    },
+    {
+      "slug": "movie-to-movie",
+      "name": "Movie to Movie",
+      "url": "https://movietomovie.com/",
+      "icon": "game-icons/movie-to-movie.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "Movie to Movie",
+      "description": "Connect two daily movies through shared cast members in as few links as possible.",
+      "winCheck": {
+        "query": ".scoreboard",
+        "text": "Distance"
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": ".scoreboard ~ .content .button:has(svg[viewBox='0 0 448 512'])",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "guessthe-movie",
+      "name": "Guess The Movie",
+      "url": "https://guessthemovie.name/",
+      "icon": "game-icons/guessthe-movie.png",
+      "categories": ["Trivia", "Logic"],
+      "publisher": "GuessThe.Game",
+      "description": "Identify the daily film from six snapshots and progressively revealed metadata clues.",
+      "winCheck": {
+        "type": "storage",
+        "keySuffix": "_gamestate",
+        "path": "",
+        "equals": "win"
+      },
+      "loseCheck": {
+        "type": "storage",
+        "keySuffix": "_gamestate",
+        "path": "",
+        "equals": "lose"
+      },
+      "scoreButton": {
+        "query": "#share-results-btn",
+        "text": "Share Results",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "dordle",
+      "name": "Dordle",
+      "url": "https://dordle.online/",
+      "frameUrl": "https://dordle.online/game/dordle/index.html",
+      "icon": "game-icons/dordle.png",
+      "categories": ["Words", "Logic"],
+      "publisher": "Zaratustra",
+      "description": "Solve two five-letter Wordle boards simultaneously in seven guesses.",
+      "winCheck": {
+        "query": "#body[style*='--win-color'] #post_game",
+        "text": ""
+      },
+      "loseCheck": {
+        "query": "#body[style*='--lose-color'] #post_game",
+        "text": ""
+      },
+      "scoreButton": {
+        "query": "#share",
+        "text": "copy to clipboard",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "quordle",
+      "name": "Quordle",
+      "url": "https://www.merriam-webster.com/games/quordle/#/classic",
+      "icon": "game-icons/quordle.png",
+      "categories": ["Words", "Logic"],
+      "publisher": "Merriam-Webster",
+      "description": "Guess four five-letter words at once in nine tries, with every guess played across all four boards.",
+      "winCheck": {
+        "query": "div.text-lg.font-medium span.font-medium",
+        "text": "Congrats!"
+      },
+      "loseCheck": {
+        "query": "div.text-lg.font-medium span.font-medium",
+        "text": "So close!"
+      },
+      "scoreButton": {
+        "query": "button[aria-label='Copy']",
+        "text": "Copy",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "sedecordle",
+      "name": "Sedecordle",
+      "url": "https://sedecordle.com/",
+      "icon": "game-icons/sedecordle.png",
+      "categories": ["Words", "Logic"],
+      "publisher": "Sedecordle",
+      "description": "Tackle sixteen five-letter word boards simultaneously and clear them all within twenty-one guesses.",
+      "winCheck": {
+        "type": "storage",
+        "key": "sedecordle-main-stats",
+        "entryPath": "history.*",
+        "idPath": "id",
+        "path": "solved",
+        "equals": 16
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "sedecordle-main-stats",
+        "entryPath": "history.*",
+        "idPath": "id",
+        "path": "guesses",
+        "equals": null
+      },
+      "scoreButton": {
+        "query": "#stats_copy",
+        "text": "Copy Results",
+        "openButton": {
+          "query": "#stats3",
+          "text": "See Stats & Share"
+        },
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "duotrigordle",
+      "name": "Duotrigordle",
+      "url": "https://duotrigordle.com/game/daily/normal",
+      "icon": "game-icons/duotrigordle.png",
+      "categories": ["Words", "Logic"],
+      "publisher": "Duotrigordle",
+      "description": "Solve thirty-two five-letter word boards at the same time in thirty-seven guesses.",
+      "winCheck": {
+        "type": "storage",
+        "key": "duotrigordle-stats",
+        "entryPath": "history.*",
+        "path": "guesses",
+        "increases": true
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "duotrigordle-stats",
+        "entryPath": "history.*",
+        "path": "guesses",
+        "equals": null
+      },
+      "scoreButton": {
+        "query": "button",
+        "text": "Copy to clipboard",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "letter-rip",
+      "name": "Letter Rip",
+      "url": "https://vocalstim.app/rip/",
+      "icon": "game-icons/vocalstim.svg",
+      "categories": ["Music", "Trivia"],
+      "publisher": "vocalstim",
+      "description": "Identify the daily song from its lyrics as letters are progressively revealed across six stages.",
+      "winCheck": {
+        "type": "storage",
+        "key": "rip-v1",
+        "entryPath": "plays.*",
+        "idPath": "id",
+        "path": "got",
+        "equals": true
+      },
+      "loseCheck": {
+        "type": "storage",
+        "key": "rip-v1",
+        "entryPath": "plays.*",
+        "idPath": "id",
+        "path": "got",
+        "equals": false
+      },
+      "scoreButton": {
+        "query": "#copy-result",
+        "text": "Copy results",
+        "attempts": 50
+      }
+    },
+    {
+      "slug": "vocalstim",
+      "name": "vocalstim",
+      "url": "https://vocalstim.app/",
+      "icon": "game-icons/vocalstim.svg",
+      "categories": ["Music", "Trivia"],
+      "publisher": "vocalstim",
+      "description": "Listen as three daily songs fade into silence and tap at the exact moment the vocals come in.",
+      "winCheck": {
+        "type": "storage",
+        "key": "vocalstim-done-at",
+        "idPath": "date",
+        "path": "at",
+        "exists": true
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": "#results-button",
+        "text": "Copy results",
         "attempts": 50
       }
     }

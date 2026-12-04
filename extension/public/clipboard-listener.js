@@ -31,6 +31,13 @@
     }
   }
 
+  function isAutomaticOnly() {
+    const now = Date.now();
+    return (
+      now <= automaticCaptureUntil && now - shareInteractionAt > SHARE_WINDOW_MS
+    );
+  }
+
   function shouldCapture() {
     const now = Date.now();
     return (
@@ -108,6 +115,14 @@
                 : '';
             publishResult(data.text + suffix);
           }
+          if (isAutomaticOnly()) {
+            return Promise.reject(
+              new DOMException(
+                'Native share sheet suppressed during automatic result capture',
+                'NotAllowedError'
+              )
+            );
+          }
           return Reflect.apply(target, thisArg, args);
         },
       });
@@ -118,6 +133,18 @@
       error
     );
   }
+
+  try {
+    if (typeof window.alert === 'function') {
+      const originalAlert = window.alert;
+      window.alert = new Proxy(originalAlert, {
+        apply(target, thisArg, args) {
+          if (isAutomaticOnly()) return undefined;
+          return Reflect.apply(target, thisArg, args);
+        },
+      });
+    }
+  } catch {}
 
   try {
     if (document.execCommand) {

@@ -35,6 +35,7 @@ const catalogue = JSON.parse(
 const links = catalogue.games.map((game) => ({
   name: game.name,
   url: game.url,
+  ...(game.frameUrl ? { frameUrl: game.frameUrl } : {}),
   icon: game.icon,
   categories: game.categories,
   publisher: game.publisher,
@@ -46,16 +47,56 @@ const linksPath = fileURLToPath(new URL('../../extension/public/links.json', imp
 await writeJson(linksPath, links);
 console.log(`wrote ${links.length} games to extension/public/links.json`);
 
-// 2. Content-script matches: every game's origin, so all page hooks run everywhere.
-const matches = [...new Set(links.map((game) => `${new URL(game.url).origin}/*`))];
+// 2. Content-script matches: every game's origin, with iframe-hosted games
+// separated into all_frames entries so no origin is injected twice.
+const frameMatches = [
+  ...new Set(
+    links.filter((game) => game.frameUrl).map((game) => `${new URL(game.frameUrl).origin}/*`)
+  )
+];
+const frameMatchSet = new Set(frameMatches);
+const topMatches = [...new Set(links.map((game) => `${new URL(game.url).origin}/*`))].filter(
+  (origin) => !frameMatchSet.has(origin)
+);
+
 for (const browser of ['chrome', 'firefox']) {
   const manifestPath = fileURLToPath(
     new URL(`../../extension/${browser}/manifest.json`, import.meta.url)
   );
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-  for (const contentScript of manifest.content_scripts) {
-    contentScript.matches = matches;
+  const contentScripts = [
+    {
+      matches: topMatches,
+      js: ['content-script.js'],
+      run_at: 'document_idle'
+    },
+    {
+      matches: topMatches,
+      js: ['clipboard-listener.js'],
+      run_at: 'document_start',
+      world: 'MAIN'
+    }
+  ];
+  if (frameMatches.length > 0) {
+    contentScripts.push(
+      {
+        matches: frameMatches,
+        js: ['content-script.js'],
+        run_at: 'document_idle',
+        all_frames: true
+      },
+      {
+        matches: frameMatches,
+        js: ['clipboard-listener.js'],
+        run_at: 'document_start',
+        world: 'MAIN',
+        all_frames: true
+      }
+    );
   }
+  manifest.content_scripts = contentScripts;
   await writeJson(manifestPath, manifest);
 }
-console.log(`updated Chrome and Firefox content-script matches: ${matches.join(', ')}`);
+console.log(
+  `updated Chrome and Firefox content-script matches: ${[...topMatches, ...frameMatches].join(', ')}`
+);
