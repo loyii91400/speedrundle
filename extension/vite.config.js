@@ -3,6 +3,10 @@ import { defineConfig, normalizePath } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 
+const { version } = JSON.parse(
+  readFileSync(new URL('./package.json', import.meta.url), 'utf8')
+);
+
 function browserFiles(browser) {
   return {
     name: `${browser}-extension-files`,
@@ -60,6 +64,9 @@ export default defineConfig(({ mode }) => {
   const browser = mode === 'firefox' ? 'firefox' : 'chrome';
 
   return {
+    define: {
+      __APP_VERSION__: JSON.stringify(version),
+    },
     plugins: [
       svelte(),
       tailwindcss(),

@@ -398,6 +398,9 @@
         >Share it on GitHub</a
       >.
     </p>
+    <p class="mt-2 text-xs text-zinc-400 dark:text-zinc-500">
+      v{__APP_VERSION__}
+    </p>
   </div>
 </div>
 
