@@ -119,3 +119,8 @@ npm run sync:links # regenerate links.json + both browser manifests' match lists
 The game catalogue lives in `website/src/lib/data/games.json` — the single source of truth
 for both the site and the extension. After adding a game there, run `npm run sync:links` in
 `website/` so the extension can load and detect it.
+
+## License
+
+Released under the [MIT License](LICENSE). You're free to use, modify, and redistribute
+this software, provided the copyright notice is kept in copies of the project.
