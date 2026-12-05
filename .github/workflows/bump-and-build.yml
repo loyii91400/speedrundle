@@ -1,0 +1,86 @@
+name: Bump version and build
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump type (used when version is empty)
+        required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+      version:
+        description: Explicit version to set (optional, overrides bump)
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js (website)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install website dependencies
+        working-directory: website
+        run: npm ci
+
+      - name: Sync extension links
+        working-directory: website
+        run: npm run sync:links
+
+      - name: Set up Node.js (extension)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Install extension dependencies
+        working-directory: extension
+        run: npm ci
+
+      - name: Bump extension version
+        working-directory: extension
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            npm run bump -- "${{ inputs.version }}"
+          else
+            npm run bump -- "${{ inputs.bump }}"
+          fi
+
+      - name: Package source
+        working-directory: extension
+        run: npm run package:source
+
+      - name: Build extensions
+        working-directory: extension
+        run: npm run build
+
+      - name: Upload extension artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: extensions
+          path: |
+            extension/dist/daily-games-speedrun-chrome.zip
+            extension/dist/daily-games-speedrun-firefox.zip
+
+      - name: Upload source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: source
+          path: extension/dist/daily-games-speedrun-source-*.zip
