@@ -15,10 +15,7 @@
   "side_panel": {
     "default_path": "index.html"
   },
-  "permissions": [
-    "sidePanel",
-    "storage"
-  ],
+  "permissions": ["sidePanel", "storage"],
   "content_scripts": [
     {
       "matches": [
@@ -67,11 +64,10 @@
         "https://www.merriam-webster.com/*",
         "https://sedecordle.com/*",
         "https://duotrigordle.com/*",
-        "https://vocalstim.app/*"
+        "https://vocalstim.app/*",
+        "https://metromaneuver.com/*"
       ],
-      "js": [
-        "content-script.js"
-      ],
+      "js": ["content-script.js"],
       "run_at": "document_idle"
     },
     {
@@ -121,11 +117,10 @@
         "https://www.merriam-webster.com/*",
         "https://sedecordle.com/*",
         "https://duotrigordle.com/*",
-        "https://vocalstim.app/*"
+        "https://vocalstim.app/*",
+        "https://metromaneuver.com/*"
       ],
-      "js": [
-        "clipboard-listener.js"
-      ],
+      "js": ["clipboard-listener.js"],
       "run_at": "document_start",
       "world": "MAIN"
     },
@@ -134,9 +129,7 @@
         "https://app-bay-delta.vercel.app/*",
         "https://dordle.online/*"
       ],
-      "js": [
-        "content-script.js"
-      ],
+      "js": ["content-script.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
@@ -145,9 +138,7 @@
         "https://app-bay-delta.vercel.app/*",
         "https://dordle.online/*"
       ],
-      "js": [
-        "clipboard-listener.js"
-      ],
+      "js": ["clipboard-listener.js"],
       "run_at": "document_start",
       "world": "MAIN",
       "all_frames": true

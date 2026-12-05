@@ -1229,6 +1229,27 @@
         "text": "Copy results",
         "attempts": 50
       }
+    },
+    {
+      "slug": "metro-maneuver",
+      "name": "Metro Maneuver",
+      "url": "https://metromaneuver.com/",
+      "icon": "game-icons/metro-maneuver.svg",
+      "categories": ["Logic"],
+      "publisher": "Phthalo & Co.",
+      "description": "Draw metro lines across a city map, pick up the riders, and find the best network. A new puzzle every day.",
+      "winCheck": {
+        "type": "storage",
+        "keyPrefix": "metro-lines-submitted:",
+        "path": "score",
+        "exists": true
+      },
+      "loseCheck": null,
+      "scoreButton": {
+        "query": "#results-share",
+        "text": "Share",
+        "attempts": 60
+      }
     }
   ]
 }
